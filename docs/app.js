@@ -5,7 +5,7 @@ const TONE = ["#f4efe4", "#e6dccb", "#d6c8b0", "#c8b493", "#b8a07a", "#a88c64"];
 const $ = (id) => document.getElementById(id);
 
 let D;
-const S = { case: null, phase: "start", inspect: null, lines: true, scan: null, best: null, hl: null, reveal: false };
+const S = { case: null, phase: "start", inspect: null, lines: true, scan: null, best: null, hl: null, reveal: false, seen: new Set() };
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const glide = () => ({ block: "nearest", behavior: still() ? "auto" : "smooth" });
 let run = 0;
@@ -153,7 +153,7 @@ function drawChart(c) {
     const cls = (v.id === sel && S.phase !== "start") || v.id === S.best ? "pt chosen" : tie ? "pt tie" : "pt";
     const tip = `${viewCode(v.id)}: ${fmt(sc[v.id], 1)} mm²${revealed ? (tie ? ", would leave a tie" : ", would settle this ring") : ""}`;
     const cx = x(v.elevation) + dodge(v), cy = y(sc[v.id]);
-    g += `<g class="hit" data-view="${v.id}"><title>${tip}</title><circle class="${cls}${v.id === S.inspect || v.id === S.scan ? " on" : ""}" cx="${cx}" cy="${cy}" r="4.5"/><circle cx="${cx}" cy="${cy}" r="10" fill="transparent"/></g>`;
+    g += `<g class="hit" data-view="${v.id}"><title>${tip}</title><circle class="${cls}${v.id === S.inspect || v.id === S.scan ? " on" : ""}${S.scan && !S.seen.has(v.id) ? " wait" : ""}" cx="${cx}" cy="${cy}" r="4.5"/><circle cx="${cx}" cy="${cy}" r="10" fill="transparent"/></g>`;
   });
   if (S.phase !== "start") {
     const v = view(sel);
@@ -222,13 +222,13 @@ function scan() {
   const token = ++run, sc = caseData().selection.scores_mm2;
   // Steep to level, so the running best climbs; >= keeps the view-order tie-break of the real selector.
   const order = D.views.filter((v) => v.elevation < 90).map((v) => v.id).reverse();
-  $("go").disabled = true;
+  $("go").disabled = true; S.seen.clear();
   return new Promise((done) => {
     let i = 0;
     const step = () => {
       if (token !== run) return done(false);
       if (i === order.length) { S.scan = S.best = null; $("go").disabled = false; return done(true); }
-      S.scan = order[i++];
+      S.scan = order[i++]; S.seen.add(S.scan);
       if (!S.best || sc[S.scan] >= sc[S.best]) S.best = S.scan;
       draw();
       setTimeout(step, 70);
@@ -289,7 +289,7 @@ function graduate() {
 
 function reset() {
   run++;
-  S.phase = "start"; S.inspect = S.scan = S.best = null; S.reveal = false;
+  S.phase = "start"; S.inspect = S.scan = S.best = null; S.reveal = false; S.seen.clear();
   $("go").disabled = false;
   draw();
 }
@@ -459,6 +459,7 @@ function draw() {
     b.classList.toggle("hot", w > 55);
     b.classList.toggle("chosen", S.phase !== "start" && id === sel);
     b.classList.toggle("scan", id === S.scan);
+    b.classList.toggle("wait", !!S.scan && !S.seen.has(id));
     b.classList.toggle("base", id === D.baseline_view);
     const post = c.posthoc_second_view[id];
     const left = S.phase === "revealed" && post.remaining > 1;
