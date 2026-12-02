@@ -397,7 +397,7 @@ function draw() {
     : "Prediction from the six candidates";
   $("plate-view").textContent = viewCode(vId);
   $("glyph").innerHTML = glyph(view(vId));
-  if (view(vId).elevation < 90) $("dial-ring").style.transform = `rotate(${-view(vId).azimuth}deg)`;
+  $("dial-ring").style.transform = `rotate(${view(vId).elevation < 90 ? -view(vId).azimuth : 0}deg)`;
   $("plate-note").textContent = S.scan
     ? `${fmt(score, 1)} mm² here; best so far ${viewCode(S.best)}, ${fmt(c.selection.scores_mm2[S.best], 1)} mm²`
     : S.hl ? `Candidate ${fmt(cand(S.hl).setting_height)} mm`
