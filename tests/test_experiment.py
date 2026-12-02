@@ -42,20 +42,27 @@ def test_inference_cannot_reach_references():
 
 
 def test_substituted_reference_cannot_change_recorded_choice(tmp_path, baseline_run):
+    """Blank every withheld view and scramble the true heights: the logged choice must not move."""
     res, _, _ = baseline_run
     ref = tmp_path / "references"
     shutil.copytree(ROOT / "data" / "references", ref)
     overhead = CFG["views"]["overhead"]["id"]
     for case_dir in ref.iterdir():
         for png in case_dir.glob("*.png"):
-            if png.stem != overhead:  # replace every withheld view with a blank frame
-                m = np.zeros_like(np.asarray(Image.open(png)))
-                Image.fromarray(m).save(png)
-    swapped, _, _ = run(CFG, ref_dir=ref)
+            if png.stem != overhead:
+                Image.fromarray(np.zeros_like(np.asarray(Image.open(png)))).save(png)
+    heldout = json.loads((ROOT / "config" / "heldout.json").read_text())
+    for r, h in zip(heldout["references"], (2.40, 0.10, 0.90)):
+        r["setting_height"] = h
+    heldout_path = tmp_path / "heldout.json"
+    heldout_path.write_text(json.dumps(heldout))
+
+    swapped, _, _ = run(CFG, ref_dir=ref, heldout_path=heldout_path)
     for a, b in zip(res["cases"], swapped["cases"]):
+        assert a["true_height"] != b["true_height"]
+        assert a["methods"]["selected"]["scores"] != b["methods"]["selected"]["scores"]
         assert a["selection"] == b["selection"]
-        assert a["methods"]["selected"]["best"] != b["methods"]["selected"]["best"] or \
-            a["methods"]["selected"]["scores"] != b["methods"]["selected"]["scores"]
+    assert res["commit_log"] == swapped["commit_log"]
 
 
 def test_truth_requires_every_commit():

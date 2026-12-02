@@ -87,7 +87,7 @@ python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python -m omv.evaluate           # rewrites results/results.json and docs/data/
-git diff --stat                  # expect no changes
+git status --short                # expect no output: same results, byte for byte
 python -m pytest -q
 ```
 

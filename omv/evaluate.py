@@ -33,7 +33,7 @@ def load_library(cfg, k):
     return sil, head
 
 
-def run(cfg, k=1, ref_dir=None):
+def run(cfg, k=1, ref_dir=None, heldout_path=None):
     n = cfg["camera"]["mask_px"] // k
     px_mm = cfg["camera"]["frame_mm"] / n
     px_area = px_mm ** 2
@@ -43,7 +43,7 @@ def run(cfg, k=1, ref_dir=None):
 
     preds, heads = load_library(cfg, k)
     windows = setting_windows(heads, int(round(cfg["window_margin_mm"] / px_mm)))
-    ev = Evaluator(overhead, METHODS, downsample=k, ref_dir=ref_dir)
+    ev = Evaluator(overhead, METHODS, downsample=k, ref_dir=ref_dir, heldout_path=heldout_path)
 
     cases = []
     for case in ev.cases:
@@ -78,8 +78,10 @@ def run(cfg, k=1, ref_dir=None):
                         "worst_tied_error": round(max(abs(h - truth) for h in hs), 4)}
         for out in methods.values():
             hs = [heights[c] for c in out["tied"]]
-            out["best_height"] = heights[out["best"]]
-            out["height_error"] = round(abs(heights[out["best"]] - truth), 4)
+            # With several candidates tied, "best" is only a tie-break, so no error is claimed.
+            resolved = len(out["tied"]) == 1
+            out["best_height"] = heights[out["best"]] if resolved else None
+            out["height_error"] = round(abs(heights[out["best"]] - truth), 4) if resolved else None
             out["worst_tied_error"] = round(max(abs(h - truth) for h in hs), 4)
             out["remaining"] = len(out["tied"])
             out["tied_span"] = round(max(hs) - min(hs), 4)
@@ -98,9 +100,10 @@ def run(cfg, k=1, ref_dir=None):
     summary = {}
     for m in METHODS:
         errs = [c["methods"][m]["height_error"] for c in cases]
+        done = None not in errs
         summary[m] = {
-            "mean_height_error": round(float(np.mean(errs)), 4),
-            "max_height_error": round(float(np.max(errs)), 4),
+            "mean_height_error": round(float(np.mean(errs)), 4) if done else None,
+            "max_height_error": round(float(np.max(errs)), 4) if done else None,
             "mean_worst_tied_error": round(float(np.mean(
                 [c["methods"][m]["worst_tied_error"] for c in cases])), 4),
             "mean_remaining": round(float(np.mean([c["methods"][m]["remaining"] for c in cases])), 3),
@@ -214,8 +217,8 @@ def main():
               f"(tied: {', '.join(c['selection']['tied'])})")
         for m in METHODS:
             o = c["methods"][m]
-            print(f"   {m:14s} best {o['best']} err {o['height_error']:.2f} mm, "
-                  f"{o['remaining']} remaining")
+            print(f"   {m:14s} {o['remaining']} remaining, worst tied error "
+                  f"{o['worst_tied_error']:.2f} mm, error {o['height_error']}")
     for m in METHODS:
         print(m, s[m])
     if args.check and before is not None and before != results_path.read_text():

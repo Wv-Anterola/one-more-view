@@ -98,7 +98,7 @@ function buildMethod() {
   const sensLine = Object.entries(sens).map(([k, v]) => {
     const f = k.split("_")[1];
     const ch = [...new Set(Object.values(v.chosen))].join(", ");
-    return `at ${fmt(v.px_mm)} mm per pixel (${f}× coarser) the selector still chose ${ch}; the two-photo methods left an average of ${fmt(v.summary.selected.mean_remaining, 2)} candidates with a mean error of ${fmt(v.summary.selected.mean_height_error)} mm`;
+    return `at ${fmt(v.px_mm)} mm per pixel (${f}× coarser) the selector still chose ${ch}; the two-photo methods left an average of ${fmt(v.summary.selected.mean_remaining, 2)} candidates and a mean worst-case error of ${fmt(v.summary.selected.mean_worst_tied_error)} mm`;
   }).join("; ");
   const resolvingEls = (() => {
     const ok = D.views.filter((v) => v.elevation < 90 && r.cases.every((c) => c.posthoc_second_view[v.id].remaining === 1));

@@ -117,11 +117,11 @@ def main():
     og = Image.new("RGB", (1200, 630), PAPER)
     d = ImageDraw.Draw(og)
     q = 500
-    og.paste(plate(q, data, case, sel, render=False, diff=True).resize((q, q)), (40, 90))
-    og.paste(plate(q, data, case, sel, winner=m["selected"]["best"]), (40 + q + 20, 90))
-    d.text((40, 30), "One More View", font=font(34, "SemiBold"), fill=INK)
-    d.text((330, 40), "Which next camera angle settles a ring's setting height?", font=font(22), fill=INK2)
-    d.text((40, 600), "Prediction (blue: candidates disagree) and the withheld photo from the same angle. Synthetic renders.",
+    og.paste(plate(q, data, case, sel, render=False, diff=True).resize((q, q)), (90, 90))
+    og.paste(plate(q, data, case, sel, winner=m["selected"]["best"]), (90 + q + 20, 90))
+    d.text((90, 30), "One More View", font=font(34, "SemiBold"), fill=INK)
+    d.text((380, 40), "Which next camera angle settles a ring's setting height?", font=font(22), fill=INK2)
+    d.text((90, 600), "Prediction (blue: candidates disagree) and the withheld photo from the same angle. Synthetic renders.",
            font=font(17), fill=INK2)
     og.save(ROOT / "docs" / "og.png", optimize=True)
 

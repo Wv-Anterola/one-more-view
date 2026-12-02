@@ -10,9 +10,10 @@ from .masks import load_mask
 
 
 class Evaluator:
-    def __init__(self, overhead_view, methods, downsample=1, ref_dir=None):
+    def __init__(self, overhead_view, methods, downsample=1, ref_dir=None, heldout_path=None):
         self._ref_dir = ref_dir or ROOT / "data" / "references"
-        heldout = json.loads((ROOT / "config" / "heldout.json").read_text())["references"]
+        heldout_path = heldout_path or ROOT / "config" / "heldout.json"
+        heldout = json.loads(heldout_path.read_text())["references"]
         self._truth = {r["id"]: r["setting_height"] for r in heldout}
         self._overhead = overhead_view
         self._methods = set(methods)

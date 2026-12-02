@@ -28,8 +28,8 @@
     },
     "overhead_only": {
      "best": "h030",
-     "best_height": 0.3,
-     "height_error": 0.2,
+     "best_height": null,
+     "height_error": null,
      "remaining": 6,
      "scores": {
       "h030": 0.0,
@@ -316,8 +316,8 @@
     },
     "overhead_only": {
      "best": "h030",
-     "best_height": 0.3,
-     "height_error": 1.1,
+     "best_height": null,
+     "height_error": null,
      "remaining": 6,
      "scores": {
       "h030": 0.0,
@@ -604,8 +604,8 @@
     },
     "overhead_only": {
      "best": "h030",
-     "best_height": 0.3,
-     "height_error": 1.65,
+     "best_height": null,
+     "height_error": null,
      "remaining": 6,
      "scores": {
       "h030": 0.0,
@@ -953,8 +953,8 @@
      "resolved_to_one": 3
     },
     "overhead_only": {
-     "max_height_error": 1.65,
-     "mean_height_error": 0.9833,
+     "max_height_error": null,
+     "mean_height_error": null,
      "mean_remaining": 6.0,
      "mean_worst_tied_error": 1.6167,
      "resolved_to_one": 0
@@ -1015,22 +1015,22 @@
      true
     ],
     "fixed_side": {
-     "max_height_error": 0.25,
-     "mean_height_error": 0.2,
+     "max_height_error": null,
+     "mean_height_error": null,
      "mean_remaining": 1.333,
      "mean_worst_tied_error": 0.2,
      "resolved_to_one": 2
     },
     "overhead_only": {
-     "max_height_error": 1.65,
-     "mean_height_error": 0.9833,
+     "max_height_error": null,
+     "mean_height_error": null,
      "mean_remaining": 6.0,
      "mean_worst_tied_error": 1.6167,
      "resolved_to_one": 0
     },
     "selected": {
-     "max_height_error": 0.25,
-     "mean_height_error": 0.2,
+     "max_height_error": null,
+     "mean_height_error": null,
      "mean_remaining": 1.333,
      "mean_worst_tied_error": 0.2,
      "resolved_to_one": 2
@@ -1068,8 +1068,8 @@
    "resolved_to_one": 3
   },
   "overhead_only": {
-   "max_height_error": 1.65,
-   "mean_height_error": 0.9833,
+   "max_height_error": null,
+   "mean_height_error": null,
    "mean_remaining": 6.0,
    "mean_worst_tied_error": 1.6167,
    "resolved_to_one": 0
