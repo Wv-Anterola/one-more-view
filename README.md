@@ -86,6 +86,13 @@ rings sit near the middle of a 0.45 mm grid step, so a 0.04 mm vertical offset i
 change which neighbour wins, and the method still reports one answer when it does. That is a
 real weakness of the combine rule: its confidence does not reflect registration error.
 
+**Selection-rule check (added after the main result).** The mean pairwise score is dominated by
+far-apart candidates, while resolving a ring depends on the closest pair. Scoring the same 30
+predicted silhouettes by their worst pair instead (maximin: the smallest pairwise disagreement)
+picks the same view, elev 0° azim 0° at 6.74 mm², ahead of elev 0° azim 90° at 6.54 mm²; the
+steep elev 75° azim 22.5° view is again last, at 0.91 mm². The outcome does not depend on this
+choice of selection rule.
+
 ## What this supports, and what it does not
 
 It supports a narrow claim: with a known camera and a candidate library that varies only setting
