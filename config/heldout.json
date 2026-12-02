@@ -1,0 +1,8 @@
+{
+  "note": "Held-out reference designs. Read only by omv/regenerate.py (to render them) and omv/evaluator.py (to score). Inference code never opens this file.",
+  "references": [
+    {"id": "case_a", "setting_height": 0.50},
+    {"id": "case_b", "setting_height": 1.40},
+    {"id": "case_c", "setting_height": 1.95}
+  ]
+}

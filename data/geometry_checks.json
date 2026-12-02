@@ -1,0 +1,96 @@
+{
+ "designs": [
+  {
+   "id": "h030",
+   "ray_hit_is_stone": true,
+   "ray_measured_clearance": 0.3,
+   "set": "candidates",
+   "setting_height_param": 0.3,
+   "side_mask_gap": 0.28,
+   "side_mask_px_mm": 0.04,
+   "solid_components": 1
+  },
+  {
+   "id": "h075",
+   "ray_hit_is_stone": true,
+   "ray_measured_clearance": 0.75,
+   "set": "candidates",
+   "setting_height_param": 0.75,
+   "side_mask_gap": 0.76,
+   "side_mask_px_mm": 0.04,
+   "solid_components": 1
+  },
+  {
+   "id": "h120",
+   "ray_hit_is_stone": true,
+   "ray_measured_clearance": 1.2,
+   "set": "candidates",
+   "setting_height_param": 1.2,
+   "side_mask_gap": 1.2,
+   "side_mask_px_mm": 0.04,
+   "solid_components": 1
+  },
+  {
+   "id": "h165",
+   "ray_hit_is_stone": true,
+   "ray_measured_clearance": 1.65,
+   "set": "candidates",
+   "setting_height_param": 1.65,
+   "side_mask_gap": 1.64,
+   "side_mask_px_mm": 0.04,
+   "solid_components": 1
+  },
+  {
+   "id": "h210",
+   "ray_hit_is_stone": true,
+   "ray_measured_clearance": 2.1,
+   "set": "candidates",
+   "setting_height_param": 2.1,
+   "side_mask_gap": 2.08,
+   "side_mask_px_mm": 0.04,
+   "solid_components": 1
+  },
+  {
+   "id": "h255",
+   "ray_hit_is_stone": true,
+   "ray_measured_clearance": 2.55,
+   "set": "candidates",
+   "setting_height_param": 2.55,
+   "side_mask_gap": 2.56,
+   "side_mask_px_mm": 0.04,
+   "solid_components": 1
+  },
+  {
+   "id": "case_a",
+   "ray_hit_is_stone": true,
+   "ray_measured_clearance": 0.5,
+   "set": "references",
+   "setting_height_param": 0.5,
+   "side_mask_gap": 0.48,
+   "side_mask_px_mm": 0.04,
+   "solid_components": 1
+  },
+  {
+   "id": "case_b",
+   "ray_hit_is_stone": true,
+   "ray_measured_clearance": 1.4,
+   "set": "references",
+   "setting_height_param": 1.4,
+   "side_mask_gap": 1.4,
+   "side_mask_px_mm": 0.04,
+   "solid_components": 1
+  },
+  {
+   "id": "case_c",
+   "ray_hit_is_stone": true,
+   "ray_measured_clearance": 1.95,
+   "set": "references",
+   "setting_height_param": 1.95,
+   "side_mask_gap": 1.96,
+   "side_mask_px_mm": 0.04,
+   "solid_components": 1
+  }
+ ],
+ "reference_points": "Vertical distance from the band's outer top point on the shank centerline (0, 0, inner_radius + thickness) to the stone culet.",
+ "voxel_mm": 0.06
+}

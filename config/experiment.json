@@ -1,0 +1,55 @@
+{
+  "units": "mm, degrees",
+  "geometry": {
+    "source": "Dimensions from the solitaire_diamond preset of KashishDesai/jewelry-blender-cad (MIT) at a054dc67d019d47ee03767b9927bbc154f36c786. Geometry and renderer are original.",
+    "band_inner_diameter": 17.0,
+    "band_width": 2.0,
+    "band_thickness": 1.8,
+    "band_edge_radius": 0.5,
+    "stone_diameter": 6.5,
+    "stone_depth": 4.0,
+    "table_fraction": 0.57,
+    "crown_angle": 34.5,
+    "pavilion_angle": 40.75,
+    "prong_count": 6,
+    "prong_angle_offset": 30.0,
+    "prong_radius": 0.38,
+    "prong_axis_offset": 0.12,
+    "prong_tip_inset": 0.05,
+    "prong_tip_above_girdle": 0.45,
+    "prong_base_radius": 0.9,
+    "prong_base_embed": 0.35,
+    "rail_below_girdle": 0.9,
+    "rail_radius": 0.25
+  },
+  "setting_height_definition": "Vertical distance from the band's outer top point on the shank centerline (0, 0, inner_radius + thickness) to the stone culet.",
+  "candidates": [
+    {"id": "h030", "setting_height": 0.30},
+    {"id": "h075", "setting_height": 0.75},
+    {"id": "h120", "setting_height": 1.20},
+    {"id": "h165", "setting_height": 1.65},
+    {"id": "h210", "setting_height": 2.10},
+    {"id": "h255", "setting_height": 2.55}
+  ],
+  "camera": {
+    "projection": "orthographic",
+    "target": [0.0, 0.0, 12.0],
+    "frame_mm": 16.0,
+    "mask_px": 400,
+    "render_px": 960,
+    "render_supersample": 2,
+    "azimuth_zero": "camera on +x, looking perpendicular to the finger axis (y)",
+    "overhead_view": "e90"
+  },
+  "views": {
+    "overhead": {"id": "e90", "elevation": 90, "azimuth": 0},
+    "elevations": [0, 15, 30, 45, 60, 75],
+    "azimuths": [0, 22.5, 45, 67.5, 90]
+  },
+  "baseline_view": "e00a000",
+  "window_margin_mm": 1.0,
+  "interpret_tolerance": 0.01,
+  "combine_tolerance": 0.01,
+  "view_tie_tolerance_mm2": 0.05,
+  "sensitivity_downsample": [2, 4]
+}
