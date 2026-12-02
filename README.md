@@ -27,6 +27,8 @@ In this synthetic test the selector did not beat the side photo. It chose the si
   any side, would also have resolved all three rings. From 45° and above, some rings were left
   with two neighbouring candidates tied.
 
+![Mean pairwise disagreement for each of the 30 possible second photos, plotted against camera height: scores fall from about 14.8 mm² when level to about 2 to 4 mm² at 75°, and every view at 45° or higher leaves a tie for at least one ring](figures/height.png)
+
 So for one unknown that moves the stone straight up, "send a side photo, camera level" is already
 the right instruction, and the selector reproduces it rather than improving on it. Camera height
 mattered far more than which side the photo was taken from.
@@ -63,6 +65,19 @@ scale. No shading, texture or perspective.
 (0.16 mm per pixel) the selector still picks the side view, but ring A (0.50 mm) ends with two
 tied candidates, 0.30 and 0.75 mm. Both two-photo methods change identically.
 
+**Registration check (added after the main result).** A real photo is never registered
+perfectly, so every observed silhouette of a ring (the top view and the second photo) was
+shifted by 1 to 3 pixels (0.04 to 0.12 mm) in four directions, or rotated by 0.5° to 2° either
+way, and the unchanged pipeline ran again: 54 trials in all, set in
+`config/registration_check.json`. In every trial the top view still left all six candidates,
+the selector still chose the side view, and both two-photo methods agreed on a single
+candidate. Rotations never changed the answer. Shifts changed it in 8 of 36 trials, all of
+them vertical: the answer moved to the other candidate bracketing the true height (0.75 mm for
+ring A, 1.65 mm for rings B and C), and the worst error rose from 0.20 to 0.30 mm. The held-out
+rings sit near the middle of a 0.45 mm grid step, so a 0.04 mm vertical offset is enough to
+change which neighbour wins, and the method still reports one answer when it does. That is a
+real weakness of the combine rule: its confidence does not reflect registration error.
+
 ## What this supports, and what it does not
 
 It supports a narrow claim: with a known camera and a candidate library that varies only setting
@@ -71,8 +86,9 @@ answer is stable to mask resolution.
 
 The assumption that most limits interpretation is the idealized camera: known pose, orthographic
 projection, fixed scale and clean silhouettes. The top view is perfectly ambiguous only because
-the projection is orthographic; a real phone photo carries perspective and shading cues, and
-real photos carry pose error that silhouette matching would need to absorb. The candidate library
+the projection is orthographic; a real phone photo carries perspective and shading cues. The
+registration check covers small in-plane shifts and rotations only; error in the camera's angle
+would need new renders and is not tested. The candidate library
 also contains a single parameter. With several unknowns (prong spacing, gallery height, shank
 shape) the most informative angle need not be the side, which is where a selector could earn its
 keep. This repository does not test that.
@@ -100,7 +116,7 @@ the committed one.
 pip install -r requirements-render.txt   # adds numba and scipy
 python -m omv.regenerate                 # masks, geometry checks, presentation renders
 python -m omv.evaluate
-python -m omv.figure                     # figures/comparison.png and docs/og.png
+python -m omv.figure                     # figures/*.png and docs/og.png
 ```
 
 `omv/scene.py` builds the ring as a signed distance field and sphere-traces it orthographically.
@@ -115,12 +131,13 @@ solid.
 ```
 config/experiment.json   candidates, cameras, baseline view, tolerances (committed before the first run)
 config/heldout.json      held-out heights; read only by the regenerator and the evaluator
+config/registration_check.json   perturbation grid, added after the main result
 data/                    candidate label masks, reference masks, geometry checks
 omv/                     geometry, renderer, inference steps, evaluator, evaluation entry point
 results/results.json     measured results
 docs/                    the static demo; it reads docs/data/results.json
 tests/                   reference exclusion, ties, empty masks, projections, resolved cases,
-                         reference substitution, independent score recomputation
+                         reference substitution, independent score recomputation, registration perturbations
 ```
 
 ## Attribution

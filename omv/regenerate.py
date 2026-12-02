@@ -88,8 +88,8 @@ def main():
         out = ROOT / "docs" / "renders" / r["id"]
         out.mkdir(parents=True, exist_ok=True)
         for v in views:
-            mat, _, nrm, f = trace(d, v["elevation"], v["azimuth"], rn * ss, frame, target)
-            rgb, a = shade(mat, nrm, f)
+            mat, pos, nrm, f = trace(d, v["elevation"], v["azimuth"], rn * ss, frame, target)
+            rgb, a = shade(mat, nrm, f, pos, d["planes"])
             rgba = np.concatenate([rgb * a[..., None], a[..., None]], -1)
             rgba = rgba.reshape(rn, ss, rn, ss, 4).mean((1, 3))
             rgba[..., :3] /= np.maximum(rgba[..., 3:], 1e-6)

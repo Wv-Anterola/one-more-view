@@ -1,0 +1,6 @@
+{
+  "note": "Added after the main result was recorded. Every observed silhouette of a held-out ring (the top view and the second photo) is shifted or rotated in the image plane by the same amount before the unchanged pipeline sees it. This models registration error in a known-pose photo; out-of-plane camera angle error would need new renders and is not covered.",
+  "shift_px": [1, 2, 3],
+  "shift_directions": [[1, 0], [-1, 0], [0, 1], [0, -1]],
+  "rotation_deg": [0.5, 1.0, 2.0]
+}

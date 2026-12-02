@@ -124,6 +124,53 @@ def main():
     d.text((90, 600), "Prediction (blue: candidates disagree) and the withheld photo from the same angle. Synthetic renders.",
            font=font(17), fill=INK2)
     og.save(ROOT / "docs" / "og.png", optimize=True)
+    height_chart(data)
+
+
+def height_chart(data):
+    """Disagreement score against camera height, one mark per view; hollow if any ring would tie."""
+    cases = data["results"]["cases"]
+    sc = cases[0]["selection"]["scores_mm2"]
+    sel = cases[0]["selection"]["chosen"]
+    views = [v for v in data["views"] if v["elevation"] < 90]
+    els = sorted({v["elevation"] for v in views})
+    azs = sorted({v["azimuth"] for v in views})
+    S = 2
+    W, H, L, R, T, B, pad = 1000 * S, 440 * S, 90 * S, 30 * S, 70 * S, 70 * S, 50 * S
+    im = Image.new("RGB", (W, H), PAPER)
+    d = ImageDraw.Draw(im)
+    x = lambda e: L + pad + (e - els[0]) / (els[-1] - els[0]) * (W - L - R - 2 * pad)
+    y = lambda v: H - B - v / 16 * (H - T - B)
+    f, fm = font(15 * S), font(15 * S)
+    for t in range(0, 16, 5):
+        d.line([(L, y(t)), (W - R, y(t))], fill=(198, 202, 200), width=S)
+        d.text((L - 12 * S, y(t)), str(t), font=fm, fill=INK2, anchor="rm")
+    for e in els:
+        vs = [sc[v["id"]] for v in views if v["elevation"] == e]
+        d.rounded_rectangle([x(e) - 30 * S, y(max(vs)) - 11 * S, x(e) + 30 * S, y(min(vs)) + 11 * S],
+                            radius=11 * S, fill=(224, 227, 226))
+        d.text((x(e), H - B + 22 * S), f"{e}°", font=fm, fill=INK2, anchor="mm")
+    d.text(((L + W - R) / 2, H - 18 * S), "camera height above level", font=f, fill=INK2, anchor="mm")
+    for v in views:
+        cx = x(v["elevation"]) + (azs.index(v["azimuth"]) - 2) * 11 * S
+        cy = y(sc[v["id"]])
+        r = 6 * S
+        tie = any(c["posthoc_second_view"][v["id"]]["remaining"] > 1 for c in cases)
+        box = [cx - r, cy - r, cx + r, cy + r]
+        if v["id"] == sel:
+            d.ellipse(box, fill=ACCENT, outline=PAPER, width=2 * S)
+            d.line([(cx + 10 * S, cy), (x(v["elevation"]) + 50 * S, cy)], fill=INK, width=S)
+            d.text((x(v["elevation"]) + 56 * S, cy), f"chosen: elev 0° azim 0°, {sc[sel]:.1f} mm², the side photo",
+                   font=font(16 * S, "SemiBold"), fill=INK, anchor="lm")
+        elif tie:
+            d.ellipse(box, fill=PAPER, outline=INK, width=2 * S)
+        else:
+            d.ellipse(box, fill=INK, outline=PAPER, width=2 * S)
+    d.text((L, 24 * S), "Mean pairwise disagreement (mm²) for every possible second photo",
+           font=font(19 * S, "SemiBold"), fill=INK, anchor="lm")
+    d.text((L, 50 * S), "Filled: settles all three held-out rings.  Hollow: leaves two neighbouring candidates tied for at least one ring "
+           "(checked after the choice).", font=font(14 * S), fill=INK2, anchor="lm")
+    im.resize((W // S, H // S), Image.LANCZOS).save(ROOT / "figures" / "height.png", optimize=True)
 
 
 if __name__ == "__main__":

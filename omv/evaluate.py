@@ -33,7 +33,7 @@ def load_library(cfg, k):
     return sil, head
 
 
-def run(cfg, k=1, ref_dir=None, heldout_path=None):
+def run(cfg, k=1, ref_dir=None, heldout_path=None, perturb=None):
     n = cfg["camera"]["mask_px"] // k
     px_mm = cfg["camera"]["frame_mm"] / n
     px_area = px_mm ** 2
@@ -43,7 +43,8 @@ def run(cfg, k=1, ref_dir=None, heldout_path=None):
 
     preds, heads = load_library(cfg, k)
     windows = setting_windows(heads, int(round(cfg["window_margin_mm"] / px_mm)))
-    ev = Evaluator(overhead, METHODS, downsample=k, ref_dir=ref_dir, heldout_path=heldout_path)
+    ev = Evaluator(overhead, METHODS, downsample=k, ref_dir=ref_dir, heldout_path=heldout_path,
+                   perturb=perturb)
 
     cases = []
     for case in ev.cases:
@@ -185,6 +186,55 @@ def site_payload(cfg, res, preds, windows):
     }
 
 
+def shift(dx, dy):
+    def f(m):
+        out = np.zeros_like(m)
+        h, w = m.shape
+        out[max(dy, 0):h + min(dy, 0), max(dx, 0):w + min(dx, 0)] =             m[max(-dy, 0):h + min(-dy, 0), max(-dx, 0):w + min(-dx, 0)]
+        return out
+    return f
+
+
+def rotate(deg):
+    def f(m):
+        im = Image.fromarray(m.astype(np.uint8) * 255).rotate(deg, resample=Image.NEAREST)
+        return np.asarray(im) > 127
+    return f
+
+
+def registration_check(cfg, base):
+    """Rerun the unchanged pipeline on silhouettes shifted or rotated in the image plane."""
+    rc = json.loads((ROOT / "config" / "registration_check.json").read_text())
+    trials = [("shift", m, [d[0] * m, d[1] * m], shift(d[0] * m, d[1] * m))
+              for m in rc["shift_px"] for d in rc["shift_directions"]]
+    trials += [("rotation", a, s * a, rotate(s * a)) for a in rc["rotation_deg"] for s in (1, -1)]
+    ref = {c["id"]: c for c in base["cases"]}
+    rows, groups = [], {}
+    for kind, mag, param, f in trials:
+        r, _, _ = run(cfg, perturb=f)
+        for c in r["cases"]:
+            o, b = c["methods"]["selected"], ref[c["id"]]
+            row = {"kind": kind, "magnitude": mag, "param": param, "case": c["id"],
+                   "plausible_after_top": len(c["overhead"]["plausible"]),
+                   "chosen": c["selection"]["chosen"],
+                   "fixed_side_tied": c["methods"]["fixed_side"]["tied"],
+                   "selected_tied": o["tied"],
+                   "same_answer": o["tied"] == b["methods"]["selected"]["tied"],
+                   "worst_tied_error": o["worst_tied_error"]}
+            rows.append(row)
+            groups.setdefault((kind, mag), []).append(row)
+    summary = [{"kind": k, "magnitude": m, "trials": len(g),
+                "px_mm": cfg["camera"]["frame_mm"] / cfg["camera"]["mask_px"],
+                "all_plausible_after_top": sum(x["plausible_after_top"] == len(cfg["candidates"]) for x in g),
+                "chose_side_view": sum(x["chosen"] == cfg["baseline_view"] for x in g),
+                "methods_agree": sum(x["fixed_side_tied"] == x["selected_tied"] for x in g),
+                "resolved_to_one": sum(len(x["selected_tied"]) == 1 for x in g),
+                "same_answer_as_unperturbed": sum(x["same_answer"] for x in g),
+                "mean_worst_tied_error": round(float(np.mean([x["worst_tied_error"] for x in g])), 4)}
+               for (k, m), g in groups.items()]
+    return {"note": rc["note"], "summary": summary, "trials": rows}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true",
@@ -203,6 +253,8 @@ def main():
             "best": {c["id"]: {m: c["methods"][m]["best"] for m in METHODS} for c in r["cases"]},
             "summary": r["summary"],
         }
+
+    res["registration_check"] = registration_check(cfg, res)
 
     results_path = ROOT / "results" / "results.json"
     before = results_path.read_text() if results_path.exists() else None

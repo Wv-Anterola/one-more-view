@@ -10,7 +10,8 @@ from .masks import load_mask
 
 
 class Evaluator:
-    def __init__(self, overhead_view, methods, downsample=1, ref_dir=None, heldout_path=None):
+    def __init__(self, overhead_view, methods, downsample=1, ref_dir=None, heldout_path=None,
+                 perturb=None):
         self._ref_dir = ref_dir or ROOT / "data" / "references"
         heldout_path = heldout_path or ROOT / "config" / "heldout.json"
         heldout = json.loads(heldout_path.read_text())["references"]
@@ -18,6 +19,7 @@ class Evaluator:
         self._overhead = overhead_view
         self._methods = set(methods)
         self._k = downsample
+        self._perturb = perturb
         self._choices = {}
         self.log = []
 
@@ -26,7 +28,8 @@ class Evaluator:
         return sorted(self._truth)
 
     def _mask(self, case, view):
-        return load_mask(self._ref_dir / case / f"{view}.png", self._k)
+        m = load_mask(self._ref_dir / case / f"{view}.png", self._k)
+        return self._perturb(m) if self._perturb else m
 
     def overhead(self, case):
         return self._mask(case, self._overhead)

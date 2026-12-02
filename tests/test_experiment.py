@@ -140,7 +140,7 @@ def test_same_view_gives_same_answer():
 def test_committed_results_reproduce(baseline_run):
     res, _, _ = baseline_run
     fresh = json.loads(json.dumps(res))
-    committed = {k: v for k, v in COMMITTED.items() if k != "sensitivity"}
+    committed = {k: v for k, v in COMMITTED.items() if k not in ("sensitivity", "registration_check")}
     assert fresh == committed
 
 
@@ -148,3 +148,14 @@ def test_view_list_matches_masks():
     for v in list_views(CFG):
         for c in CFG["candidates"]:
             assert (ROOT / "data" / "candidates" / c["id"] / f"{v['id']}.png").exists()
+
+
+def test_registration_perturbations(baseline_run):
+    from omv.evaluate import rotate, shift
+    m = np.zeros((5, 5), bool)
+    m[2, 2] = True
+    assert shift(1, -1)(m)[1, 3] and shift(1, -1)(m).sum() == 1
+    assert (rotate(0)(m) == m).all()
+    res, _, _ = baseline_run
+    same, _, _ = run(CFG, perturb=shift(0, 0))
+    assert same["cases"] == res["cases"]

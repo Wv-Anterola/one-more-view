@@ -99,11 +99,17 @@ h1, h2 { text-wrap: balance; }
   text-shadow: 0 0 3px var(--plate), 0 0 6px var(--plate), 0 0 10px var(--plate);
 }
 .plate-top { top: 10px; }
+.view-id { display: inline-flex; align-items: center; gap: 8px; }
+#glyph { width: 68px; height: 31px; overflow: visible; }
+#glyph .g-arc, #glyph .g-base { fill: none; stroke: var(--plate-ink-2); stroke-width: 1.2; }
+#glyph .g-ray { stroke: var(--plate-ink); stroke-width: 1.2; }
+#glyph .g-cam { fill: var(--plate-ink); }
 .plate-top #plate-kind { color: var(--plate-ink); font-weight: 500; }
 .plate-foot { bottom: 10px; align-items: flex-end; }
 .scale { display: inline-flex; flex-direction: column; gap: 3px; }
 .scale i { display: block; width: calc(var(--plate-size) * var(--zoom) * 2 / 16); height: 5px; border: 1px solid var(--plate-ink-2); border-top: 0; }
-#plate-note { text-align: right; max-width: 70%; }
+#plate-note { text-align: right; max-width: 70%; background: rgb(18 19 20 / .82); color: var(--plate-ink); padding: 3px 7px; text-shadow: none; }
+#plate-note:empty { display: none; }
 
 /* Panel */
 .panel { max-width: 520px; padding-top: 4px; }
@@ -166,8 +172,28 @@ h2 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 8px
 .matrix button.hot { color: #fff; }
 .matrix button.chosen { outline: 2px solid var(--ink); outline-offset: -2px; }
 .matrix button.base::after { content: "side"; position: absolute; left: 4px; top: 1px; font: 500 10px var(--sans); }
-.matrix button.left2 { background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgb(0 0 0 / .14) 6px 7px); }
+.matrix button.left2::before { content: ""; position: absolute; right: 0; top: 0; border-style: solid; border-width: 0 12px 12px 0; border-color: transparent var(--ink) transparent transparent; }
 .matrix button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 2px var(--paper); }
+h3 { font-size: 15px; font-weight: 600; margin: 28px 0 0; }
+.chart { margin: 16px 0 0; max-width: 760px; }
+.chart svg { display: block; width: 100%; height: auto; font-family: var(--sans); }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .span { fill: var(--paper-2); }
+.chart .tick { font-size: 12px; fill: var(--ink-2); font-family: var(--mono); }
+.chart .key, .chart .axis { font-size: 12.5px; fill: var(--ink-2); }
+.chart .note { font-size: 13px; fill: var(--ink); font-weight: 500; }
+.chart .lead { stroke: var(--ink); stroke-width: 1; }
+.chart .pt { fill: var(--ink); stroke: var(--paper); stroke-width: 2; }
+.chart .pt.tie { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+.chart .pt.chosen { fill: var(--accent); }
+.chart .hit { cursor: pointer; }
+.chart .hit:hover .pt, .chart .pt.on { r: 6.5px; }
+.chart figcaption { max-width: 70ch; }
+.chart-key { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.chart-key span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-key svg { width: 12px; height: 12px; overflow: visible; }
+.chart-key .pt { fill: var(--ink); stroke: var(--paper); stroke-width: 2; }
+.chart-key .pt.tie { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
 .method .prose p, .method .prose li { max-width: 70ch; }
 .method .prose ol, .method .prose ul { padding-left: 1.2em; }
 .method .prose li { margin-bottom: 6px; }
@@ -182,6 +208,10 @@ h2 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 8px
   h1 { font-size: 25px; }
   .angles, .method, .foot { padding-left: 12px; padding-right: 12px; }
   .matrix { grid-template-columns: 64px repeat(5, 1fr); }
+  .chart .tick { font-size: 19px; }
+  .chart .axis, .chart .note { font-size: 20px; }
+  .chart .pt { r: 7px; }
+  .chart .hit:hover .pt, .chart .pt.on { r: 9px; }
   .matrix button { min-height: 44px; font-size: 12px; }
 }
 

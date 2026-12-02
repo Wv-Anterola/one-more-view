@@ -1215,6 +1215,1057 @@
  ],
  "mask_px": 400,
  "px_mm": 0.04,
+ "registration_check": {
+  "note": "Added after the main result was recorded. Every observed silhouette of a held-out ring (the top view and the second photo) is shifted or rotated in the image plane by the same amount before the unchanged pipeline sees it. This models registration error in a known-pose photo; out-of-plane camera angle error would need new renders and is not covered.",
+  "summary": [
+   {
+    "all_plausible_after_top": 12,
+    "chose_side_view": 12,
+    "kind": "shift",
+    "magnitude": 1,
+    "mean_worst_tied_error": 0.1917,
+    "methods_agree": 12,
+    "px_mm": 0.04,
+    "resolved_to_one": 12,
+    "same_answer_as_unperturbed": 10,
+    "trials": 12
+   },
+   {
+    "all_plausible_after_top": 12,
+    "chose_side_view": 12,
+    "kind": "shift",
+    "magnitude": 2,
+    "mean_worst_tied_error": 0.2042,
+    "methods_agree": 12,
+    "px_mm": 0.04,
+    "resolved_to_one": 12,
+    "same_answer_as_unperturbed": 9,
+    "trials": 12
+   },
+   {
+    "all_plausible_after_top": 12,
+    "chose_side_view": 12,
+    "kind": "shift",
+    "magnitude": 3,
+    "mean_worst_tied_error": 0.2042,
+    "methods_agree": 12,
+    "px_mm": 0.04,
+    "resolved_to_one": 12,
+    "same_answer_as_unperturbed": 9,
+    "trials": 12
+   },
+   {
+    "all_plausible_after_top": 6,
+    "chose_side_view": 6,
+    "kind": "rotation",
+    "magnitude": 0.5,
+    "mean_worst_tied_error": 0.1833,
+    "methods_agree": 6,
+    "px_mm": 0.04,
+    "resolved_to_one": 6,
+    "same_answer_as_unperturbed": 6,
+    "trials": 6
+   },
+   {
+    "all_plausible_after_top": 6,
+    "chose_side_view": 6,
+    "kind": "rotation",
+    "magnitude": 1.0,
+    "mean_worst_tied_error": 0.1833,
+    "methods_agree": 6,
+    "px_mm": 0.04,
+    "resolved_to_one": 6,
+    "same_answer_as_unperturbed": 6,
+    "trials": 6
+   },
+   {
+    "all_plausible_after_top": 6,
+    "chose_side_view": 6,
+    "kind": "rotation",
+    "magnitude": 2.0,
+    "mean_worst_tied_error": 0.1833,
+    "methods_agree": 6,
+    "px_mm": 0.04,
+    "resolved_to_one": 6,
+    "same_answer_as_unperturbed": 6,
+    "trials": 6
+   }
+  ],
+  "trials": [
+   {
+    "case": "case_a",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h030"
+    ],
+    "kind": "shift",
+    "magnitude": 1,
+    "param": [
+     1,
+     0
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h030"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_b",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h120"
+    ],
+    "kind": "shift",
+    "magnitude": 1,
+    "param": [
+     1,
+     0
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h120"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_c",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h210"
+    ],
+    "kind": "shift",
+    "magnitude": 1,
+    "param": [
+     1,
+     0
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h210"
+    ],
+    "worst_tied_error": 0.15
+   },
+   {
+    "case": "case_a",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h030"
+    ],
+    "kind": "shift",
+    "magnitude": 1,
+    "param": [
+     -1,
+     0
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h030"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_b",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h120"
+    ],
+    "kind": "shift",
+    "magnitude": 1,
+    "param": [
+     -1,
+     0
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h120"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_c",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h210"
+    ],
+    "kind": "shift",
+    "magnitude": 1,
+    "param": [
+     -1,
+     0
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h210"
+    ],
+    "worst_tied_error": 0.15
+   },
+   {
+    "case": "case_a",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h030"
+    ],
+    "kind": "shift",
+    "magnitude": 1,
+    "param": [
+     0,
+     1
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h030"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_b",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h120"
+    ],
+    "kind": "shift",
+    "magnitude": 1,
+    "param": [
+     0,
+     1
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h120"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_c",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h210"
+    ],
+    "kind": "shift",
+    "magnitude": 1,
+    "param": [
+     0,
+     1
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h210"
+    ],
+    "worst_tied_error": 0.15
+   },
+   {
+    "case": "case_a",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h075"
+    ],
+    "kind": "shift",
+    "magnitude": 1,
+    "param": [
+     0,
+     -1
+    ],
+    "plausible_after_top": 6,
+    "same_answer": false,
+    "selected_tied": [
+     "h075"
+    ],
+    "worst_tied_error": 0.25
+   },
+   {
+    "case": "case_b",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h165"
+    ],
+    "kind": "shift",
+    "magnitude": 1,
+    "param": [
+     0,
+     -1
+    ],
+    "plausible_after_top": 6,
+    "same_answer": false,
+    "selected_tied": [
+     "h165"
+    ],
+    "worst_tied_error": 0.25
+   },
+   {
+    "case": "case_c",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h210"
+    ],
+    "kind": "shift",
+    "magnitude": 1,
+    "param": [
+     0,
+     -1
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h210"
+    ],
+    "worst_tied_error": 0.15
+   },
+   {
+    "case": "case_a",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h030"
+    ],
+    "kind": "shift",
+    "magnitude": 2,
+    "param": [
+     2,
+     0
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h030"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_b",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h120"
+    ],
+    "kind": "shift",
+    "magnitude": 2,
+    "param": [
+     2,
+     0
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h120"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_c",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h210"
+    ],
+    "kind": "shift",
+    "magnitude": 2,
+    "param": [
+     2,
+     0
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h210"
+    ],
+    "worst_tied_error": 0.15
+   },
+   {
+    "case": "case_a",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h030"
+    ],
+    "kind": "shift",
+    "magnitude": 2,
+    "param": [
+     -2,
+     0
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h030"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_b",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h120"
+    ],
+    "kind": "shift",
+    "magnitude": 2,
+    "param": [
+     -2,
+     0
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h120"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_c",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h210"
+    ],
+    "kind": "shift",
+    "magnitude": 2,
+    "param": [
+     -2,
+     0
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h210"
+    ],
+    "worst_tied_error": 0.15
+   },
+   {
+    "case": "case_a",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h030"
+    ],
+    "kind": "shift",
+    "magnitude": 2,
+    "param": [
+     0,
+     2
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h030"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_b",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h120"
+    ],
+    "kind": "shift",
+    "magnitude": 2,
+    "param": [
+     0,
+     2
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h120"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_c",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h165"
+    ],
+    "kind": "shift",
+    "magnitude": 2,
+    "param": [
+     0,
+     2
+    ],
+    "plausible_after_top": 6,
+    "same_answer": false,
+    "selected_tied": [
+     "h165"
+    ],
+    "worst_tied_error": 0.3
+   },
+   {
+    "case": "case_a",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h075"
+    ],
+    "kind": "shift",
+    "magnitude": 2,
+    "param": [
+     0,
+     -2
+    ],
+    "plausible_after_top": 6,
+    "same_answer": false,
+    "selected_tied": [
+     "h075"
+    ],
+    "worst_tied_error": 0.25
+   },
+   {
+    "case": "case_b",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h165"
+    ],
+    "kind": "shift",
+    "magnitude": 2,
+    "param": [
+     0,
+     -2
+    ],
+    "plausible_after_top": 6,
+    "same_answer": false,
+    "selected_tied": [
+     "h165"
+    ],
+    "worst_tied_error": 0.25
+   },
+   {
+    "case": "case_c",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h210"
+    ],
+    "kind": "shift",
+    "magnitude": 2,
+    "param": [
+     0,
+     -2
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h210"
+    ],
+    "worst_tied_error": 0.15
+   },
+   {
+    "case": "case_a",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h030"
+    ],
+    "kind": "shift",
+    "magnitude": 3,
+    "param": [
+     3,
+     0
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h030"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_b",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h120"
+    ],
+    "kind": "shift",
+    "magnitude": 3,
+    "param": [
+     3,
+     0
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h120"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_c",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h210"
+    ],
+    "kind": "shift",
+    "magnitude": 3,
+    "param": [
+     3,
+     0
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h210"
+    ],
+    "worst_tied_error": 0.15
+   },
+   {
+    "case": "case_a",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h030"
+    ],
+    "kind": "shift",
+    "magnitude": 3,
+    "param": [
+     -3,
+     0
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h030"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_b",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h120"
+    ],
+    "kind": "shift",
+    "magnitude": 3,
+    "param": [
+     -3,
+     0
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h120"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_c",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h210"
+    ],
+    "kind": "shift",
+    "magnitude": 3,
+    "param": [
+     -3,
+     0
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h210"
+    ],
+    "worst_tied_error": 0.15
+   },
+   {
+    "case": "case_a",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h030"
+    ],
+    "kind": "shift",
+    "magnitude": 3,
+    "param": [
+     0,
+     3
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h030"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_b",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h120"
+    ],
+    "kind": "shift",
+    "magnitude": 3,
+    "param": [
+     0,
+     3
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h120"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_c",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h165"
+    ],
+    "kind": "shift",
+    "magnitude": 3,
+    "param": [
+     0,
+     3
+    ],
+    "plausible_after_top": 6,
+    "same_answer": false,
+    "selected_tied": [
+     "h165"
+    ],
+    "worst_tied_error": 0.3
+   },
+   {
+    "case": "case_a",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h075"
+    ],
+    "kind": "shift",
+    "magnitude": 3,
+    "param": [
+     0,
+     -3
+    ],
+    "plausible_after_top": 6,
+    "same_answer": false,
+    "selected_tied": [
+     "h075"
+    ],
+    "worst_tied_error": 0.25
+   },
+   {
+    "case": "case_b",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h165"
+    ],
+    "kind": "shift",
+    "magnitude": 3,
+    "param": [
+     0,
+     -3
+    ],
+    "plausible_after_top": 6,
+    "same_answer": false,
+    "selected_tied": [
+     "h165"
+    ],
+    "worst_tied_error": 0.25
+   },
+   {
+    "case": "case_c",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h210"
+    ],
+    "kind": "shift",
+    "magnitude": 3,
+    "param": [
+     0,
+     -3
+    ],
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h210"
+    ],
+    "worst_tied_error": 0.15
+   },
+   {
+    "case": "case_a",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h030"
+    ],
+    "kind": "rotation",
+    "magnitude": 0.5,
+    "param": 0.5,
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h030"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_b",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h120"
+    ],
+    "kind": "rotation",
+    "magnitude": 0.5,
+    "param": 0.5,
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h120"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_c",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h210"
+    ],
+    "kind": "rotation",
+    "magnitude": 0.5,
+    "param": 0.5,
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h210"
+    ],
+    "worst_tied_error": 0.15
+   },
+   {
+    "case": "case_a",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h030"
+    ],
+    "kind": "rotation",
+    "magnitude": 0.5,
+    "param": -0.5,
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h030"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_b",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h120"
+    ],
+    "kind": "rotation",
+    "magnitude": 0.5,
+    "param": -0.5,
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h120"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_c",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h210"
+    ],
+    "kind": "rotation",
+    "magnitude": 0.5,
+    "param": -0.5,
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h210"
+    ],
+    "worst_tied_error": 0.15
+   },
+   {
+    "case": "case_a",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h030"
+    ],
+    "kind": "rotation",
+    "magnitude": 1.0,
+    "param": 1.0,
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h030"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_b",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h120"
+    ],
+    "kind": "rotation",
+    "magnitude": 1.0,
+    "param": 1.0,
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h120"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_c",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h210"
+    ],
+    "kind": "rotation",
+    "magnitude": 1.0,
+    "param": 1.0,
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h210"
+    ],
+    "worst_tied_error": 0.15
+   },
+   {
+    "case": "case_a",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h030"
+    ],
+    "kind": "rotation",
+    "magnitude": 1.0,
+    "param": -1.0,
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h030"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_b",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h120"
+    ],
+    "kind": "rotation",
+    "magnitude": 1.0,
+    "param": -1.0,
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h120"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_c",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h210"
+    ],
+    "kind": "rotation",
+    "magnitude": 1.0,
+    "param": -1.0,
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h210"
+    ],
+    "worst_tied_error": 0.15
+   },
+   {
+    "case": "case_a",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h030"
+    ],
+    "kind": "rotation",
+    "magnitude": 2.0,
+    "param": 2.0,
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h030"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_b",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h120"
+    ],
+    "kind": "rotation",
+    "magnitude": 2.0,
+    "param": 2.0,
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h120"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_c",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h210"
+    ],
+    "kind": "rotation",
+    "magnitude": 2.0,
+    "param": 2.0,
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h210"
+    ],
+    "worst_tied_error": 0.15
+   },
+   {
+    "case": "case_a",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h030"
+    ],
+    "kind": "rotation",
+    "magnitude": 2.0,
+    "param": -2.0,
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h030"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_b",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h120"
+    ],
+    "kind": "rotation",
+    "magnitude": 2.0,
+    "param": -2.0,
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h120"
+    ],
+    "worst_tied_error": 0.2
+   },
+   {
+    "case": "case_c",
+    "chosen": "e00a000",
+    "fixed_side_tied": [
+     "h210"
+    ],
+    "kind": "rotation",
+    "magnitude": 2.0,
+    "param": -2.0,
+    "plausible_after_top": 6,
+    "same_answer": true,
+    "selected_tied": [
+     "h210"
+    ],
+    "worst_tied_error": 0.15
+   }
+  ]
+ },
  "sensitivity": {
   "downsample_2": {
    "best": {

@@ -38,7 +38,7 @@
     </div>
     <div class="plate-top">
       <span id="plate-kind"></span>
-      <span id="plate-view" class="num"></span>
+      <span class="view-id"><svg id="glyph" viewBox="0 0 52 24" aria-hidden="true"></svg><span id="plate-view" class="num"></span></span>
     </div>
     <div class="plate-foot">
       <span class="scale"><i></i><span class="num">2 mm</span></span>
@@ -74,9 +74,16 @@
 </main>
 
 <section class="angles" id="angles-section" aria-labelledby="angles-h">
-  <h2 id="angles-h">All 30 candidate camera positions</h2>
-  <p>Each cell is the mean disagreement, in mm², between every pair of plausible settings if the next photo came from that angle. The selector takes the largest. Select a cell to inspect that angle on the plate.</p>
-  <div id="matrix" class="matrix"></div>
+  <h2 id="angles-h">Where the candidates disagree</h2>
+  <p>Each mark is one possible second photo: the mean area, in mm², where a pair of plausible settings would look different from that camera position. The selector takes the largest. Height above level matters far more than which side the camera is on.</p>
+  <figure class="chart">
+    <div id="chart-key" class="chart-key"></div>
+    <svg id="chart" viewBox="0 0 680 300" role="img" aria-labelledby="chart-cap"></svg>
+    <figcaption id="chart-cap" class="fine"></figcaption>
+  </figure>
+  <h3 id="matrix-h">All 30 positions</h3>
+  <p class="fine">Select a cell to inspect that angle on the plate.</p>
+  <div id="matrix" class="matrix" aria-labelledby="matrix-h"></div>
   <p id="matrix-key" class="fine"></p>
 </section>
 
