@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One More View: which camera angle settles a ring's setting height?</title>
+<meta name="description" content="Six ring settings look identical from above. A small synthetic experiment asks software to choose the next camera angle, then compares it with a plain side photo.">
+<meta property="og:title" content="One More View">
+<meta property="og:description" content="Six ring settings look identical from above. Which next camera angle tells them apart, and does it beat a side photo?">
+<meta property="og:image" content="https://wv-anterola.github.io/one-more-view/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eceeed">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <span class="mark">One More View</span>
+  <nav>
+    <a href="#method">Method</a>
+    <a href="https://github.com/Wv-Anterola/one-more-view">Source on GitHub</a>
+  </nav>
+</header>
+
+<main class="bench">
+  <figure class="plate" id="plate" aria-describedby="plate-caption">
+    <div class="stage">
+      <div class="grid"></div>
+      <img id="render" src="renders/case_b/e90.webp" alt="Synthetic render of the held-out ring, straight down" width="960" height="960">
+      <div id="diff" class="diff" hidden></div>
+      <svg id="lines" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+      <svg class="reticle" viewBox="0 0 1000 1000" aria-hidden="true">
+        <line x1="500" y1="0" x2="500" y2="1000"/><line x1="0" y1="500" x2="1000" y2="500"/>
+      </svg>
+    </div>
+    <div class="plate-top">
+      <span id="plate-kind"></span>
+      <span id="plate-view" class="num"></span>
+    </div>
+    <div class="plate-foot">
+      <span class="scale"><i></i><span class="num">2 mm</span></span>
+      <span id="plate-note"></span>
+    </div>
+    <figcaption id="plate-caption" class="visually-hidden"></figcaption>
+  </figure>
+
+  <section class="panel" aria-labelledby="q">
+    <h1 id="q">How high does the stone sit?</h1>
+    <p class="lede">From directly above, these six settings cast the same silhouette, pixel for pixel. They differ only in the clearance between the stone's culet and the band.</p>
+
+    <fieldset class="cands">
+      <legend>Candidate settings, measured clearance</legend>
+      <div id="cand-strip" class="strip"></div>
+      <label class="switch"><input type="checkbox" id="toggle-lines" checked> Outlines on the plate</label>
+    </fieldset>
+
+    <fieldset class="cases">
+      <legend>Held-out ring</legend>
+      <div id="case-pick" class="seg" role="radiogroup"></div>
+      <p class="fine">Synthetic renders. Each ring's clearance lies between two candidates and stays hidden until the reveal.</p>
+    </fieldset>
+
+    <div class="act">
+      <button id="go" class="primary" type="button">Choose the next view</button>
+      <button id="reset" class="quiet" type="button" hidden>Reset</button>
+    </div>
+
+    <div id="step-choice" class="step" hidden aria-live="polite"></div>
+    <div id="step-result" class="step" hidden aria-live="polite"></div>
+  </section>
+</main>
+
+<section class="angles" id="angles-section" aria-labelledby="angles-h">
+  <h2 id="angles-h">All 30 candidate camera positions</h2>
+  <p>Each cell is the mean disagreement, in mm², between every pair of plausible settings if the next photo came from that angle. The selector takes the largest. Select a cell to inspect that angle on the plate.</p>
+  <div id="matrix" class="matrix"></div>
+  <p id="matrix-key" class="fine"></p>
+</section>
+
+<section class="method" id="method" aria-labelledby="method-h">
+  <h2 id="method-h">What the experiment did</h2>
+  <div id="method-body" class="prose"></div>
+</section>
+
+<footer class="foot">
+  <p>Synthetic geometry and renders made for this experiment. Ring dimensions follow the solitaire preset of <a href="https://github.com/KashishDesai/jewelry-blender-cad">jewelry-blender-cad</a> (MIT). <a href="https://github.com/Wv-Anterola/one-more-view">Source, data and reproduction steps</a>.</p>
+</footer>
+</body>
+</html>

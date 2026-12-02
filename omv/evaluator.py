@@ -42,8 +42,16 @@ class Evaluator:
             return {}
         return {view: self._mask(case, view)}
 
-    def truth(self, case):
+    def _require_all_committed(self, case):
         done = {m for (c, m) in self._choices if c == case}
         if done != self._methods:
-            raise RuntimeError(f"truth for {case} requested before all methods committed")
+            raise RuntimeError(f"{case}: withheld data requested before all methods committed")
+
+    def truth(self, case):
+        self._require_all_committed(case)
         return self._truth[case]
+
+    def reveal_after_commit(self, case, view):
+        """Any view of a case, for post-hoc analysis once every method has committed."""
+        self._require_all_committed(case)
+        return self._mask(case, view)

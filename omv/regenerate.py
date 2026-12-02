@@ -38,6 +38,7 @@ def gap_in_profile(mask, n, frame_mm, target_z, band_top):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--masks", action="store_true", help="skip presentation renders")
+    ap.add_argument("--renders", action="store_true", help="skip masks and geometry checks")
     args = ap.parse_args()
 
     cfg = load_experiment()
@@ -50,7 +51,7 @@ def main():
     designs += [("references", r["id"], r["setting_height"]) for r in heldout]
 
     checks = []
-    for kind, did, h in designs:
+    for kind, did, h in ([] if args.renders else designs):
         d = build_design(g, h)
         ray_h, hit_mat = measure_clearance(d)
         _, ncomp = ndimage.label(solid_voxels(d))
@@ -74,8 +75,10 @@ def main():
             "solid_components": int(ncomp),
         })
         print(checks[-1])
-    write_json(ROOT / "data" / "geometry_checks.json", {
-        "reference_points": cfg["setting_height_definition"], "voxel_mm": 0.06, "designs": checks})
+    if not args.renders:
+        write_json(ROOT / "data" / "geometry_checks.json", {
+            "reference_points": cfg["setting_height_definition"], "voxel_mm": 0.06,
+            "designs": checks})
 
     if args.masks:
         return

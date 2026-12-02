@@ -19,6 +19,9 @@ def setting_windows(head_masks, margin_px):
         union = np.logical_or.reduce(list(per_cand.values()))
         rows, cols = np.nonzero(union)
         n_r, n_c = union.shape
+        if rows.size == 0:
+            out[view] = (0, n_r, 0, n_c)
+            continue
         out[view] = (max(rows.min() - margin_px, 0), min(rows.max() + 1 + margin_px, n_r),
                      max(cols.min() - margin_px, 0), min(cols.max() + 1 + margin_px, n_c))
     return out

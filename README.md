@@ -1,0 +1,131 @@
+# One More View
+
+**Live demo: https://wv-anterola.github.io/one-more-view/**
+
+A customer sends a top-down picture of a solitaire ring. Several CAD settings could have produced
+it: one holds the stone close to the band, another leaves more room beneath it. Given those
+candidates, can software choose the next camera angle that tells them apart, and does that choice
+beat the obvious instruction, "send a side photo"?
+
+![Top view with six coinciding candidate outlines; predicted disagreement at the chosen angle; withheld photo from that angle with the closest candidate outlined](figures/comparison.png)
+
+## What happened
+
+In this synthetic test the selector did not beat the side photo. It chose the side photo.
+
+- From directly above, the six candidate settings (0.30 to 2.55 mm between the culet and the
+  band) produce identical silhouettes, pixel for pixel. The top view alone leaves all six.
+- Scoring 30 possible second views, the selector picked **elevation 0°, azimuth 0°**: level and
+  perpendicular to the finger, which is the fixed side photo. Its score was 14.8 mm² of mean
+  pairwise disagreement, ahead of the through-the-finger view (14.0 mm²). Every tilted view scored
+  lower, falling to 2.1 to 3.9 mm² at 75°.
+- Because both two-photo methods used the same photo, they gave the same answers. On the three
+  held-out rings (0.50, 1.40 and 1.95 mm, none on the candidate grid) each was narrowed to one
+  candidate: the nearest grid value every time, mean error 0.18 mm, which is the grid's own spacing
+  error.
+- Checked after all choices were logged: a second photo from any angle up to 30° above level, from
+  any side, would also have resolved all three rings. From 45° and above, some rings were left
+  with two neighbouring candidates tied.
+
+So for one unknown that moves the stone straight up, "send a side photo, camera level" is already
+the right instruction, and the selector reproduces it rather than improving on it. Camera height
+mattered far more than which side the photo was taken from.
+
+## How the next view was chosen
+
+Three steps with explicit data boundaries (`omv/inference.py`, `omv/evaluator.py`):
+
+1. **Interpret the top view.** Each candidate's predicted silhouette is compared with the observed
+   one inside a window around the setting: mismatch = 1 - intersection over union. Candidates within
+   0.01 of the best stay plausible. All six scored 0.
+2. **Choose the next view.** For each unused camera position, count the pixels where each pair of
+   plausible candidates disagrees and average over pairs. All views share one orthographic scale
+   (0.04 mm per pixel), so a score is an area in mm². The window around the setting comes from the
+   candidates' own geometry (the bounding box of every candidate's stone and prongs, plus 1 mm) and
+   only bounds the region; it never rescales pixels, so a tighter crop cannot raise a score. The
+   highest score wins; views within 0.05 mm² of it are reported as tied (there were none). The
+   selector receives candidate IDs and predicted masks only.
+3. **Reveal and combine.** Only after the choice is logged does the evaluator release the held-out
+   silhouette from that angle. Mismatch is summed over both photos, and candidates within 0.01 of
+   the best are reported as tied. The fixed side photo goes through the same rule with the same
+   two-photo budget.
+
+What the algorithm could see: binary silhouettes from a known orthographic camera at a known
+scale. No shading, texture or perspective.
+
+| Photos | Rings narrowed to one | Mean error | Worst error |
+|---|---|---|---|
+| Top only | 0 of 3 (all 6 remain) | undecided | up to 2.05 mm |
+| Top + fixed side photo | 3 of 3 | 0.18 mm | 0.20 mm |
+| Top + chosen view | 3 of 3 | 0.18 mm | 0.20 mm |
+
+**Sensitivity.** With masks 2× coarser (0.08 mm per pixel) nothing changes. At 4× coarser
+(0.16 mm per pixel) the selector still picks the side view, but ring A (0.50 mm) ends with two
+tied candidates, 0.30 and 0.75 mm. Both two-photo methods change identically.
+
+## What this supports, and what it does not
+
+It supports a narrow claim: with a known camera and a candidate library that varies only setting
+height, a disagreement-maximizing selector recovers the standard side-photo instruction, and the
+answer is stable to mask resolution.
+
+The assumption that most limits interpretation is the idealized camera: known pose, orthographic
+projection, fixed scale and clean silhouettes. The top view is perfectly ambiguous only because
+the projection is orthographic; a real phone photo carries perspective and shading cues, and
+real photos carry pose error that silhouette matching would need to absorb. The candidate library
+also contains a single parameter. With several unknowns (prong spacing, gallery height, shank
+shape) the most informative angle need not be the side, which is where a selector could earn its
+keep. This repository does not test that.
+
+## Reproduce
+
+Python 3.11 or newer. The evaluation reads only the committed masks and config; Blender is not
+used anywhere.
+
+```sh
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python -m omv.evaluate           # rewrites results/results.json and docs/data/
+git diff --stat                  # expect no changes
+python -m pytest -q
+```
+
+CI runs the same commands on every push and refuses to deploy if the recomputed JSON differs from
+the committed one.
+
+### Regenerate the geometry, masks and renders
+
+```sh
+pip install -r requirements-render.txt   # adds numba and scipy
+python -m omv.regenerate                 # masks, geometry checks, presentation renders
+python -m omv.evaluate
+python -m omv.figure                     # figures/comparison.png and docs/og.png
+```
+
+`omv/scene.py` builds the ring as a signed distance field and sphere-traces it orthographically.
+Setting height is the vertical distance from the band's outer top point on the shank centreline to
+the stone's culet. `data/geometry_checks.json` verifies it for every design in two ways: a ray marched
+up from the band (matches the parameter to 0.0001 mm) and the gap measured on the side mask (within
+one 0.04 mm pixel). A voxel check confirms that band, prongs, rail and stone form one connected
+solid.
+
+## Layout
+
+```
+config/experiment.json   candidates, cameras, baseline view, tolerances (committed before the first run)
+config/heldout.json      held-out heights; read only by the regenerator and the evaluator
+data/                    candidate label masks, reference masks, geometry checks
+omv/                     geometry, renderer, inference steps, evaluator, evaluation entry point
+results/results.json     measured results
+docs/                    the static demo; it reads docs/data/results.json
+tests/                   reference exclusion, ties, empty masks, projections, resolved cases,
+                         reference substitution, independent score recomputation
+```
+
+## Attribution
+
+Ring dimensions come from the `solitaire_diamond` preset of
+[KashishDesai/jewelry-blender-cad](https://github.com/KashishDesai/jewelry-blender-cad) (MIT, revision
+`a054dc6`). Geometry, renderer and images are original. Fonts: IBM Plex (SIL OFL 1.1). Details in
+[ATTRIBUTION.md](ATTRIBUTION.md). Code is MIT licensed.

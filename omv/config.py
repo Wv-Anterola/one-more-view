@@ -24,7 +24,8 @@ def list_views(cfg):
     return views
 
 
-def write_json(path, obj):
+def write_json(path, obj, compact=False):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    fmt = {"separators": (",", ":")} if compact else {"indent": 1}
+    path.write_text(json.dumps(obj, sort_keys=True, **fmt) + "\n", encoding="utf-8", newline="\n")

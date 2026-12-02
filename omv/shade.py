@@ -20,7 +20,7 @@ def _studio(d):
     return np.clip(floor + top + strip + side, 0, 1.4)
 
 
-_BOXES = np.array([[0.0, 0.0, 1.0], [0.6, 0.3, 0.74], [-0.5, 0.55, 0.67], [0.2, -0.75, 0.63],
+_BOXES = np.array([[0.6, 0.3, 0.74], [-0.5, 0.55, 0.67], [0.2, -0.75, 0.63],
                    [-0.7, -0.4, 0.59], [0.9, -0.2, 0.39], [-0.2, 0.95, 0.24]])
 _BOXES = _BOXES / np.linalg.norm(_BOXES, axis=1, keepdims=True)
 
