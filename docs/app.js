@@ -189,6 +189,7 @@ function buildMethod() {
     </ol>
     <p><strong>Sensitivity.</strong> With coarser masks, ${sensLine}.</p>
     <p><strong>Registration check</strong> (added after the main result). ${regLine()}</p>
+    <p><strong>Reproducibility.</strong> The results on this page are read from <code>results.json</code>. Each push reruns <code>python -m omv.evaluate</code> from the committed masks, fails if the recomputed file differs by a byte, runs the test suite, and only then deploys. Rendering is separate and needs no Blender.</p>
     <p><strong>Limits.</strong> Everything here is synthetic: known camera pose, orthographic projection, fixed scale, clean silhouettes, and a candidate library that contains only the height parameter. The top view is perfectly ambiguous only because the projection is orthographic; a real phone photo carries perspective and shading cues. In-plane registration error is tested above; error in the camera's angle is not. With one unknown that moves the stone straight up, a level side view is the expected winner, so this run tests the selector more than it tests the side photo.</p>`;
 }
 
