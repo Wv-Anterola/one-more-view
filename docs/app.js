@@ -281,17 +281,20 @@ function orbit() {
     if (S.scan) return;
     const v = current();
     if (v.elevation < 90) az = v.azimuth;
+    else if (dAz) { dEl = -1; dAz = 0; } // from straight down, a sideways step drops to the first tilted row
     const e = els[Math.max(0, Math.min(els.length - 1, els.indexOf(v.elevation) + dEl))];
     az = azs[Math.max(0, Math.min(azs.length - 1, azs.indexOf(az) + dAz))];
     const next = D.views.find((x) => x.elevation === e && (e >= 90 || x.azimuth === az));
     if (next.id !== v.id) { S.inspect = next.id; draw(); }
   };
-  plate.addEventListener("keydown", (e) => {
+  const keys = (e) => {
     const k = { ArrowUp: [1, 0], ArrowDown: [-1, 0], ArrowRight: [0, 1], ArrowLeft: [0, -1] }[e.key];
     if (e.key === "Escape" && S.inspect) { S.inspect = null; draw(); return; }
     if (!k) return;
     e.preventDefault(); move(...k);
-  });
+  };
+  plate.addEventListener("keydown", keys);
+  $("chart").addEventListener("keydown", keys);
   plate.addEventListener("pointerdown", (e) => {
     drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
     plate.classList.add("dragging");

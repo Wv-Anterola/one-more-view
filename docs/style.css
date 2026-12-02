@@ -213,6 +213,7 @@ h3 { font-size: 15px; font-weight: 600; margin: 28px 0 0; }
 .chart .pt.tie { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
 .chart .pt.chosen { fill: var(--accent); }
 .chart .hit { cursor: pointer; }
+.chart svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .chart .hit:hover .pt, .chart .pt.on { r: 6.5px; }
 .chart figcaption { max-width: 70ch; }
 .chart-key { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
