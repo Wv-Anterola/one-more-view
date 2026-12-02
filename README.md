@@ -11,6 +11,8 @@ The demo replays the selector scoring all 30 candidate angles, then reveals the 
 drops the candidates one by one, worst match first. Drag the plate (or use the arrow keys on it) to
 move the camera to any angle; the withheld photo is only shown after the reveal.
 
+![The live demo: the selector scores each possible second photo while the best so far climbs to the level side view, then the withheld photo is revealed and the candidates drop out until 1.20 mm remains](figures/demo.gif)
+
 ![Top view with six coinciding candidate outlines; predicted disagreement at the chosen angle; withheld photo from that angle with the closest candidate outlined](figures/comparison.png)
 
 ## What happened
