@@ -65,6 +65,12 @@ function init() {
     $("plate").scrollIntoView(glide());
   });
   orbit();
+  const rs = $("step-result");
+  rs.addEventListener("pointerover", (e) => {
+    const id = e.target.closest("[data-cand]")?.dataset.cand || null;
+    if (id !== S.hl) { S.hl = id; draw(); }
+  });
+  rs.addEventListener("pointerleave", () => { if (S.hl) { S.hl = null; draw(); } });
   Object.keys(D.plausible_sets).forEach((k) => D.views.forEach((v) => { if (v.elevation < 90) new Image().src = `data/disagreement/${k}/${v.id}.png`; }));
   $("toggle-lines").addEventListener("change", (e) => { S.lines = e.target.checked; draw(); });
   $("go").addEventListener("click", advance);
@@ -204,7 +210,7 @@ async function advance() {
     if (!still() && !(await scan())) return;
     S.phase = "chosen";
   } else if (S.phase === "chosen") {
-    S.phase = "revealed"; S.reveal = !still();
+    S.phase = "revealed"; S.reveal = !still(); S.grow = !still();
   }
   draw();
   $("go").hidden ? $("reset").focus() : $("go").focus();
@@ -228,6 +234,33 @@ function scan() {
     };
     step();
   });
+}
+
+// Combined mismatch per candidate after both photos: how far the answer is ahead, against the tie tolerance.
+function margin(c) {
+  const sc = c.methods.selected.scores, tol = D.tolerances.combine_tolerance;
+  const ids = D.candidates.map((x) => x.id), best = Math.min(...ids.map((id) => sc[id]));
+  const max = Math.max(...ids.map((id) => sc[id]));
+  const pct = (x) => `${(100 * x / max).toFixed(2)}%`;
+  const runner = Math.min(...ids.filter((id) => sc[id] > best + tol).map((id) => sc[id]));
+  const rows = ids.map((id) => {
+    const won = sc[id] <= best + tol;
+    return `<div class="mm-row${won ? " won" : ""}${S.hl === id ? " hl" : ""}" data-cand="${id}"><span class="num">${fmt(cand(id).setting_height)}</span><span class="mm-track"><i style="width:${pct(sc[id])}"></i></span><span class="num">${fmt(sc[id], 3)}</span></div>`;
+  }).join("");
+  const grow = S.grow ? " grow" : "";
+  S.grow = false;
+  return `<div class="mm${grow}" aria-label="Combined mismatch for each candidate">
+    <span class="k">Combined mismatch after both photos, by candidate clearance in mm (lower fits better)</span>
+    <div class="mm-rows" style="--band-l:${pct(best)};--band-w:${pct(tol)}">${rows}</div>
+    <p class="fine">The answer leads the next candidate by ${fmt(runner - best, 3)}; anything within ${tol} of the best would have counted as a tie (shaded). ${flip(c)}</p>
+  </div>`;
+}
+
+function flip(c) {
+  const t = D.results.registration_check.trials.filter((x) => x.case === c.id && x.kind === "shift" && !x.same_answer);
+  if (!t.length) return "No shift in the registration check below changed this ring's answer.";
+  const n = Math.min(...t.map((x) => x.magnitude));
+  return `In the registration check below, shifting the photos ${n} px (${fmt(n * D.frame_mm / D.mask_px)} mm) vertically was enough to change this ring's answer.`;
 }
 
 function reset() {
@@ -381,6 +414,7 @@ function draw() {
     rs.innerHTML = `<p><span class="k">True clearance, held out until now</span><span class="truth">${fmt(c.true_height)} mm</span></p>
       <table class="cmp"><thead><tr><th>Photos</th><th>Candidates left</th><th>Answer</th><th>Error, mm</th></tr></thead><tbody>
       ${row("Top only", "overhead_only")}${row("Top + side photo", "fixed_side")}${row("Top + chosen view", "selected", "sel")}</tbody></table>
+      ${margin(c)}
       <p class="fine">${sel === D.baseline_view ? "The selector picked the side photo itself, so the last two rows used the same photo and agree." : ""} The faded outlines are the candidates that lost. Select any angle in the grid below to see how that photo would have decided.</p>`;
   }
 
