@@ -413,6 +413,11 @@ function draw() {
 
   const go = $("go");
   go.hidden = S.phase === "revealed";
+  const stage = S.scan ? 1 : { start: 1, chosen: 2, revealed: 4 }[S.phase];
+  document.querySelectorAll("#pipe li").forEach((li, i) => {
+    li.className = i < stage ? "done" : i === stage ? "now" : "";
+    li.toggleAttribute("aria-current", i === stage);
+  });
   go.textContent = S.scan ? "Scoring 30 positions" : S.phase === "start" ? "Choose the next view" : "Reveal the withheld photo";
   $("reset").hidden = S.phase === "start" && !S.scan;
 
