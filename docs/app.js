@@ -65,6 +65,7 @@ function init() {
     $("plate").scrollIntoView(glide());
   });
   orbit();
+  graduate();
   const rs = $("step-result");
   rs.addEventListener("pointerover", (e) => {
     const id = e.target.closest("[data-cand]")?.dataset.cand || null;
@@ -263,6 +264,29 @@ function flip(c) {
   return `In the registration check below, shifting the photos ${n} px (${fmt(n * D.frame_mm / D.mask_px)} mm) vertically was enough to change this ring's answer.`;
 }
 
+// Comparator furniture: millimetre graduations on the crosshair (inside the scaled stage, so they
+// match the image scale) and a protractor ring that turns to read the camera azimuth at the index.
+function graduate() {
+  const u = 1000 / D.frame_mm;
+  let g = "";
+  for (let k = 1; k <= D.frame_mm; k++) {
+    const d = k * u / 2, len = k % 10 === 0 ? 16 : k % 2 === 0 ? 10 : 5;
+    [500 + d, 500 - d].forEach((x) => {
+      g += `<line x1="${x}" y1="${500 - len}" x2="${x}" y2="${500 + len}"/><line x1="${500 - len}" y1="${x}" x2="${500 + len}" y2="${x}"/>`;
+    });
+  }
+  $("graduations").innerHTML = g;
+  const cx = 500, cy = 512, R = 478;
+  let r = `<circle cx="${cx}" cy="${cy}" r="${R}"/>`;
+  for (let a = 0; a < 360; a += 2.5) {
+    const len = a % 30 === 0 ? 22 : a % 10 === 0 ? 13 : a % 5 === 0 ? 8 : 4;
+    const t = a * Math.PI / 180, s = Math.sin(t), c = -Math.cos(t);
+    r += `<line x1="${(cx + R * s).toFixed(1)}" y1="${(cy + R * c).toFixed(1)}" x2="${(cx + (R - len) * s).toFixed(1)}" y2="${(cy + (R - len) * c).toFixed(1)}"${a % 30 ? "" : ' class="major"'}/>`;
+    if (a % 30 === 0) r += `<text x="${(cx + (R - 40) * s).toFixed(1)}" y="${(cy + (R - 40) * c + 5).toFixed(1)}" transform="rotate(${a} ${(cx + (R - 40) * s).toFixed(1)} ${(cy + (R - 40) * c).toFixed(1)})">${a}</text>`;
+  }
+  $("dial-ring").innerHTML = r;
+}
+
 function reset() {
   run++;
   S.phase = "start"; S.inspect = S.scan = S.best = null; S.reveal = false;
@@ -372,6 +396,7 @@ function draw() {
     : "Prediction from the six candidates";
   $("plate-view").textContent = viewCode(vId);
   $("glyph").innerHTML = glyph(view(vId));
+  if (view(vId).elevation < 90) $("dial-ring").style.transform = `rotate(${-view(vId).azimuth}deg)`;
   $("plate-note").textContent = S.scan
     ? `${fmt(score, 1)} mm² here; best so far ${viewCode(S.best)}, ${fmt(c.selection.scores_mm2[S.best], 1)} mm²`
     : S.hl ? `Candidate ${fmt(cand(S.hl).setting_height)} mm`
