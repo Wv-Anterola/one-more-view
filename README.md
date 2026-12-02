@@ -7,6 +7,10 @@ it: one holds the stone close to the band, another leaves more room beneath it. 
 candidates, can software choose the next camera angle that tells them apart, and does that choice
 beat the obvious instruction, "send a side photo"?
 
+The demo replays the selector scoring all 30 candidate angles, then reveals the withheld photo and
+drops the candidates one by one, worst match first. Drag the plate (or use the arrow keys on it) to
+move the camera to any angle; the withheld photo is only shown after the reveal.
+
 ![Top view with six coinciding candidate outlines; predicted disagreement at the chosen angle; withheld photo from that angle with the closest candidate outlined](figures/comparison.png)
 
 ## What happened

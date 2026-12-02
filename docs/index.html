@@ -26,7 +26,7 @@
 </header>
 
 <main class="bench">
-  <figure class="plate" id="plate" aria-describedby="plate-caption">
+  <figure class="plate" id="plate" tabindex="0" aria-describedby="plate-caption orbit-hint">
     <div class="stage">
       <div class="grid"></div>
       <img id="render" src="renders/case_b/e90.webp" alt="Synthetic render of the held-out ring, straight down" width="960" height="960">
@@ -55,6 +55,7 @@
       <legend>Candidate settings, measured clearance</legend>
       <div id="cand-strip" class="strip"></div>
       <label class="switch"><input type="checkbox" id="toggle-lines" checked> Outlines on the plate</label>
+      <p class="fine" id="orbit-hint">Drag across the plate, or focus it and use the arrow keys, to move the camera. Hover a candidate to pick out its outline.</p>
     </fieldset>
 
     <fieldset class="cases">

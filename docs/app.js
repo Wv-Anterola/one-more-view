@@ -5,7 +5,10 @@ const TONE = ["#f4efe4", "#e6dccb", "#d6c8b0", "#c8b493", "#b8a07a", "#a88c64"];
 const $ = (id) => document.getElementById(id);
 
 let D;
-const S = { case: null, phase: "start", inspect: null, lines: true };
+const S = { case: null, phase: "start", inspect: null, lines: true, scan: null, best: null, hl: null, reveal: false };
+const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const glide = () => ({ block: "nearest", behavior: still() ? "auto" : "smooth" });
+let run = 0;
 
 fetch("data/results.json")
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -59,8 +62,10 @@ function init() {
     const h = e.target.closest(".hit");
     if (!h) return;
     S.inspect = S.inspect === h.dataset.view ? null : h.dataset.view; draw();
-    $("plate").scrollIntoView({ block: "nearest", behavior: "smooth" });
+    $("plate").scrollIntoView(glide());
   });
+  orbit();
+  Object.keys(D.plausible_sets).forEach((k) => D.views.forEach((v) => { if (v.elevation < 90) new Image().src = `data/disagreement/${k}/${v.id}.png`; }));
   $("toggle-lines").addEventListener("change", (e) => { S.lines = e.target.checked; draw(); });
   $("go").addEventListener("click", advance);
   $("reset").addEventListener("click", () => { reset(); $("go").focus(); });
@@ -75,6 +80,10 @@ function buildStrip() {
     const fig = document.createElement("figure");
     const svg = `<svg viewBox="0 0 1000 1000" role="img" aria-label="Side outline, ${fmt(c.setting_height)} mm clearance"><path d="${pathD(D.outlines[v][c.id], 1000 / size, [w[2], w[0]])}" stroke="${TONE[i]}" fill="${TONE[i]}" stroke-dasharray="${DASH[i].split(" ").map((n) => n * 2.6).join(" ")}"/></svg>`;
     fig.innerHTML = `${svg}<figcaption>${fmt(c.setting_height)} mm</figcaption>`;
+    fig.tabIndex = 0; fig.dataset.cand = c.id;
+    const on = () => { S.hl = c.id; draw(); }, off = () => { if (S.hl === c.id) { S.hl = null; draw(); } };
+    fig.addEventListener("pointerenter", on); fig.addEventListener("focus", on);
+    fig.addEventListener("pointerleave", off); fig.addEventListener("blur", off);
     strip.appendChild(fig);
   });
 }
@@ -90,7 +99,7 @@ function buildMatrix() {
       const id = D.views.find((v) => v.elevation === e && v.azimuth === a).id;
       const b = document.createElement("button");
       b.type = "button"; b.dataset.view = id;
-      b.addEventListener("click", () => { S.inspect = S.inspect === id ? null : id; draw(); $("plate").scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+      b.addEventListener("click", () => { S.inspect = S.inspect === id ? null : id; draw(); $("plate").scrollIntoView(glide()); });
       m.appendChild(b);
     });
   });
@@ -134,10 +143,10 @@ function drawChart(c) {
   g += `<text class="axis" x="14" y="${y(ymax / 2)}" transform="rotate(-90 14 ${y(ymax / 2)})" text-anchor="middle">mm² per pair</text>`;
   pts.forEach((v) => {
     const tie = revealed && c.posthoc_second_view[v.id].remaining > 1;
-    const cls = v.id === sel && S.phase !== "start" ? "pt chosen" : tie ? "pt tie" : "pt";
+    const cls = (v.id === sel && S.phase !== "start") || v.id === S.best ? "pt chosen" : tie ? "pt tie" : "pt";
     const tip = `${viewCode(v.id)}: ${fmt(sc[v.id], 1)} mm²${revealed ? (tie ? ", would leave a tie" : ", would settle this ring") : ""}`;
     const cx = x(v.elevation) + dodge(v), cy = y(sc[v.id]);
-    g += `<g class="hit" data-view="${v.id}"><title>${tip}</title><circle class="${cls}${v.id === S.inspect ? " on" : ""}" cx="${cx}" cy="${cy}" r="4.5"/><circle cx="${cx}" cy="${cy}" r="10" fill="transparent"/></g>`;
+    g += `<g class="hit" data-view="${v.id}"><title>${tip}</title><circle class="${cls}${v.id === S.inspect || v.id === S.scan ? " on" : ""}" cx="${cx}" cy="${cy}" r="4.5"/><circle cx="${cx}" cy="${cy}" r="10" fill="transparent"/></g>`;
   });
   if (S.phase !== "start") {
     const v = view(sel);
@@ -189,22 +198,85 @@ function regLine() {
   return `Every observed silhouette of a ring was shifted by ${sm[0]} to ${sm[sm.length - 1]} px (${fmt(sm[0] * px)} to ${fmt(sm[sm.length - 1] * px)} mm) in four directions, or rotated by up to ±${rm[rm.length - 1]}°, and the unchanged pipeline ran again (${t.length} trials). ${all ? "In every trial the top view still left all six candidates, the selector still chose the side view, and both two-photo methods agreed on a single candidate. " : ""}Rotations ${ro.every((x) => x.same_answer) ? "never changed the answer" : "changed some answers"}. Shifts changed it in ${flips.length} of ${sh.length} trials${vertical ? ", all of them vertical" : ""}: the answer moved to the other candidate bracketing the true height, and the worst error rose to ${fmt(worst)} mm. The held-out rings sit near the middle of a ${fmt(D.candidates[1].setting_height - D.candidates[0].setting_height)} mm grid step, so a ${fmt(px)} mm shift is enough to change which neighbour wins, and the method still reports a single answer when it does. Both methods always moved together, so this tests the two-photo answer, not the selector against the side photo.`;
 }
 
-function advance() {
-  if (S.phase === "start") S.phase = "chosen";
-  else if (S.phase === "chosen") S.phase = "revealed";
+async function advance() {
   S.inspect = null;
+  if (S.phase === "start") {
+    if (!still() && !(await scan())) return;
+    S.phase = "chosen";
+  } else if (S.phase === "chosen") {
+    S.phase = "revealed"; S.reveal = !still();
+  }
   draw();
+  $("go").hidden ? $("reset").focus() : $("go").focus();
+}
+
+// Replays the selector's pass over the 30 candidate photos: each prediction in turn, best so far kept.
+function scan() {
+  const token = ++run, sc = caseData().selection.scores_mm2;
+  // Steep to level, so the running best climbs; >= keeps the view-order tie-break of the real selector.
+  const order = D.views.filter((v) => v.elevation < 90).map((v) => v.id).reverse();
+  $("go").disabled = true;
+  return new Promise((done) => {
+    let i = 0;
+    const step = () => {
+      if (token !== run) return done(false);
+      if (i === order.length) { S.scan = S.best = null; $("go").disabled = false; return done(true); }
+      S.scan = order[i++];
+      if (!S.best || sc[S.scan] >= sc[S.best]) S.best = S.scan;
+      draw();
+      setTimeout(step, 70);
+    };
+    step();
+  });
 }
 
 function reset() {
-  S.phase = "start"; S.inspect = null;
+  run++;
+  S.phase = "start"; S.inspect = S.scan = S.best = null; S.reveal = false;
+  $("go").disabled = false;
   draw();
+}
+
+// Drag the plate (or use arrow keys on it) to move the camera between the 31 positions.
+function orbit() {
+  const plate = $("plate");
+  const azs = [...new Set(D.views.filter((v) => v.elevation < 90).map((v) => v.azimuth))];
+  const els = [...new Set(D.views.map((v) => v.elevation))].sort((a, b) => a - b);
+  let az = azs[0], drag = null;
+  const current = () => view(S.inspect || (S.phase === "start" ? D.overhead_view : caseData().selection.chosen));
+  const move = (dEl, dAz) => {
+    if (S.scan) return;
+    const v = current();
+    if (v.elevation < 90) az = v.azimuth;
+    const e = els[Math.max(0, Math.min(els.length - 1, els.indexOf(v.elevation) + dEl))];
+    az = azs[Math.max(0, Math.min(azs.length - 1, azs.indexOf(az) + dAz))];
+    const next = D.views.find((x) => x.elevation === e && (e >= 90 || x.azimuth === az));
+    if (next.id !== v.id) { S.inspect = next.id; draw(); }
+  };
+  plate.addEventListener("keydown", (e) => {
+    const k = { ArrowUp: [1, 0], ArrowDown: [-1, 0], ArrowRight: [0, 1], ArrowLeft: [0, -1] }[e.key];
+    if (e.key === "Escape" && S.inspect) { S.inspect = null; draw(); return; }
+    if (!k) return;
+    e.preventDefault(); move(...k);
+  });
+  plate.addEventListener("pointerdown", (e) => {
+    drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    plate.classList.add("dragging");
+  });
+  plate.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const step = 34, dx = e.clientX - drag.x, dy = drag.y - e.clientY;
+    if (Math.abs(dx) >= step) { plate.setPointerCapture(e.pointerId); move(0, Math.sign(dx)); drag.x += Math.sign(dx) * step; }
+    if (e.pointerType === "mouse" && Math.abs(dy) >= step) { plate.setPointerCapture(e.pointerId); move(Math.sign(dy), 0); drag.y -= Math.sign(dy) * step; }
+  });
+  const end = () => { drag = null; plate.classList.remove("dragging"); };
+  plate.addEventListener("pointerup", end); plate.addEventListener("pointercancel", end);
 }
 
 function draw() {
   const c = caseData();
   const sel = c.selection.chosen;
-  const vId = S.inspect || (S.phase === "start" ? D.overhead_view : sel);
+  const vId = S.scan || S.inspect || (S.phase === "start" ? D.overhead_view : sel);
   const observed = vId === D.overhead_view || S.phase === "revealed";
   const post = S.inspect && S.phase === "revealed" ? c.posthoc_second_view[S.inspect] : null;
   const lit = S.phase !== "revealed" ? null : post ? post.tied : [c.methods.selected.best];
@@ -228,7 +300,7 @@ function draw() {
   }
 
   const diff = $("diff");
-  const showDiff = S.phase !== "start" && vId !== D.overhead_view;
+  const showDiff = (S.scan || S.phase !== "start") && vId !== D.overhead_view;
   diff.hidden = !showDiff;
   if (showDiff) {
     const url = `url(data/disagreement/${c.plausible_key}/${vId}.png)`;
@@ -238,19 +310,36 @@ function draw() {
 
   const lines = $("lines");
   lines.classList.toggle("hidden", !S.lines);
+  const keep = S.hl ? [S.hl] : lit;
+  const stagger = S.reveal && !S.hl;
   lines.innerHTML = D.candidates.map((cd, i) => {
     const d = pathD(D.outlines[vId][cd.id]);
-    const cls = !lit ? "" : lit.includes(cd.id) ? " win" : " dim";
-    return `<path class="halo${cls}" d="${d}" stroke-dasharray="${DASH[i]}"/><path class="${cls.trim()}" d="${d}" stroke="${TONE[i]}" stroke-dasharray="${DASH[i]}"/>`;
+    const cls = !keep || stagger ? "" : keep.includes(cd.id) ? " win" : " dim";
+    return `<path class="halo${cls}" d="${d}" stroke-dasharray="${DASH[i]}" data-cand="${cd.id}"/><path class="${cls.trim()}" d="${d}" stroke="${TONE[i]}" stroke-dasharray="${DASH[i]}" data-cand="${cd.id}"/>`;
   }).join("");
+  if (stagger) {
+    // The reveal drops candidates in order of their combined mismatch, worst first, then marks the answer.
+    S.reveal = false;
+    const order = Object.entries(c.methods.selected.scores).sort((a, b) => b[1] - a[1]).map(([id]) => id);
+    requestAnimationFrame(() => requestAnimationFrame(() => order.forEach((id, k) => {
+      lines.querySelectorAll(`[data-cand="${id}"]`).forEach((el) => {
+        el.style.transitionDelay = `${300 + k * 170}ms`;
+        el.classList.add(keep.includes(id) ? "win" : "dim");
+      });
+    })));
+  }
+  document.querySelectorAll("#cand-strip figure").forEach((f) => f.classList.toggle("hl", f.dataset.cand === S.hl));
 
   const score = c.selection.scores_mm2[vId];
-  $("plate-kind").textContent = observed
+  $("plate-kind").textContent = S.scan ? "Selector scoring each possible second photo" : observed
     ? (vId === D.overhead_view ? "Customer's top-down photo (synthetic render)" : "Withheld photo (synthetic render)")
     : "Prediction from the six candidates";
   $("plate-view").textContent = viewCode(vId);
   $("glyph").innerHTML = glyph(view(vId));
-  $("plate-note").textContent = vId === D.overhead_view
+  $("plate-note").textContent = S.scan
+    ? `${fmt(score, 1)} mm² here; best so far ${viewCode(S.best)}, ${fmt(c.selection.scores_mm2[S.best], 1)} mm²`
+    : S.hl ? `Candidate ${fmt(cand(S.hl).setting_height)} mm`
+    : vId === D.overhead_view
     ? (S.lines ? "All six candidate outlines coincide" : "")
     : S.phase === "revealed" && !S.inspect
       ? `Bright outline: closest candidate, ${fmt(c.methods.selected.best_height)} mm`
@@ -263,8 +352,8 @@ function draw() {
 
   const go = $("go");
   go.hidden = S.phase === "revealed";
-  go.textContent = S.phase === "start" ? "Choose the next view" : "Reveal the withheld photo";
-  $("reset").hidden = S.phase === "start";
+  go.textContent = S.scan ? "Scoring 30 positions" : S.phase === "start" ? "Choose the next view" : "Reveal the withheld photo";
+  $("reset").hidden = S.phase === "start" && !S.scan;
 
   const ch = $("step-choice");
   ch.hidden = S.phase === "start";
@@ -302,6 +391,7 @@ function draw() {
     b.style.setProperty("--w", `${w}%`);
     b.classList.toggle("hot", w > 55);
     b.classList.toggle("chosen", S.phase !== "start" && id === sel);
+    b.classList.toggle("scan", id === S.scan);
     b.classList.toggle("base", id === D.baseline_view);
     const post = c.posthoc_second_view[id];
     const left = S.phase === "revealed" && post.remaining > 1;
