@@ -189,8 +189,16 @@ function buildMethod() {
     </ol>
     <p><strong>Sensitivity.</strong> With coarser masks, ${sensLine}.</p>
     <p><strong>Registration check</strong> (added after the main result). ${regLine()}</p>
+    <p><strong>Between candidates</strong> (added after the main result). ${subLine()}</p>
     <p><strong>Reproducibility.</strong> The results on this page are read from <code>results.json</code>. Each push reruns <code>python -m omv.evaluate</code> from the committed masks, fails if the recomputed file differs by a byte, runs the test suite, and only then deploys. Rendering is separate and needs no Blender.</p>
     <p><strong>Limits.</strong> Everything here is synthetic: known camera pose, orthographic projection, fixed scale, clean silhouettes, and a candidate library that contains only the height parameter. The top view is perfectly ambiguous only because the projection is orthographic; a real phone photo carries perspective and shading cues. In-plane registration error is tested above; error in the camera's angle is not. With one unknown that moves the stone straight up, a level side view is the expected winner, so this run tests the selector more than it tests the side photo.</p>`;
+}
+
+function subLine() {
+  const m = D.results.summary.selected, t = D.results.registration_check.trials;
+  const mean = t.reduce((a, x) => a + x.subgrid_error, 0) / t.length;
+  const grid = t.reduce((a, x) => a + x.worst_tied_error, 0) / t.length;
+  return `The candidates sit ${fmt(D.candidates[1].setting_height - D.candidates[0].setting_height)} mm apart, so picking one can never be closer than the grid allows. Matching cost grows roughly linearly with height error, which is the setting for equiangular (V-shaped) interpolation, a standard sub-pixel step in stereo matching. Fitting s(h) = a|h − d| + c through the three lowest combined mismatches and reading off the vertex d uses the scores only, never the truth. It cuts the mean error from ${fmt(m.mean_height_error, 3)} to ${fmt(m.mean_subgrid_error, 3)} mm on the three rings, and from ${fmt(grid, 3)} to ${fmt(mean, 3)} mm across the ${t.length} registration trials (worst ${fmt(Math.max(...t.map((x) => x.subgrid_error)), 3)} mm, growing with the shift). Three rings is a small test, and the rule was chosen after seeing the main result.`;
 }
 
 function regLine() {
@@ -255,6 +263,7 @@ function margin(c) {
     <span class="k">Combined mismatch after both photos, by candidate clearance in mm (lower fits better)</span>
     <div class="mm-rows" style="--band-l:${pct(best)};--band-w:${pct(tol)}">${rows}</div>
     <p class="fine">The answer leads the next candidate by ${fmt(runner - best, 3)}; anything within ${tol} of the best would have counted as a tie (shaded). ${flip(c)}</p>
+    <p class="fine">Between candidates (added after the main result): fitting a V through the three lowest mismatches puts the clearance at <span class="num">${fmt(c.methods.selected.subgrid_height, 3)}&nbsp;mm</span>, ${fmt(c.methods.selected.subgrid_error, 3)} mm from the truth.</p>
   </div>`;
 }
 

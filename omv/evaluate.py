@@ -16,7 +16,7 @@ from PIL import Image
 
 from .config import ROOT, list_views, load_experiment, write_json
 from .evaluator import Evaluator
-from .inference import choose_view, combine, disagreement, interpret, setting_windows
+from .inference import choose_view, combine, disagreement, interpret, setting_windows, subgrid
 from .masks import load_labels
 
 METHODS = ("overhead_only", "fixed_side", "selected")
@@ -85,6 +85,10 @@ def run(cfg, k=1, ref_dir=None, heldout_path=None, perturb=None):
             out["height_error"] = round(abs(heights[out["best"]] - truth), 4) if resolved else None
             out["worst_tied_error"] = round(max(abs(h - truth) for h in hs), 4)
             out["remaining"] = len(out["tied"])
+            # Added after the main result: a continuous estimate between grid candidates.
+            out["subgrid_height"] = round(subgrid(heights, out["scores"]), 4) if resolved else None
+            out["subgrid_error"] = (round(abs(out["subgrid_height"] - truth), 4) if resolved
+                                    else None)
             out["tied_span"] = round(max(hs) - min(hs), 4)
             out["scores"] = {c: round(s, 5) for c, s in out["scores"].items()}
 
@@ -109,6 +113,8 @@ def run(cfg, k=1, ref_dir=None, heldout_path=None, perturb=None):
                 [c["methods"][m]["worst_tied_error"] for c in cases])), 4),
             "mean_remaining": round(float(np.mean([c["methods"][m]["remaining"] for c in cases])), 3),
             "resolved_to_one": sum(c["methods"][m]["remaining"] == 1 for c in cases),
+            "mean_subgrid_error": (round(float(np.mean(
+                [c["methods"][m]["subgrid_error"] for c in cases])), 4) if done else None),
         }
     summary["selected_equals_baseline"] = [c["selection"]["chosen"] == baseline for c in cases]
     summary["baseline_in_tied_views"] = [baseline in c["selection"]["tied"] for c in cases]
@@ -220,7 +226,8 @@ def registration_check(cfg, base):
                    "fixed_side_tied": c["methods"]["fixed_side"]["tied"],
                    "selected_tied": o["tied"],
                    "same_answer": o["tied"] == b["methods"]["selected"]["tied"],
-                   "worst_tied_error": o["worst_tied_error"]}
+                   "worst_tied_error": o["worst_tied_error"],
+                   "subgrid_error": o["subgrid_error"]}
             rows.append(row)
             groups.setdefault((kind, mag), []).append(row)
     summary = [{"kind": k, "magnitude": m, "trials": len(g),
@@ -230,7 +237,8 @@ def registration_check(cfg, base):
                 "methods_agree": sum(x["fixed_side_tied"] == x["selected_tied"] for x in g),
                 "resolved_to_one": sum(len(x["selected_tied"]) == 1 for x in g),
                 "same_answer_as_unperturbed": sum(x["same_answer"] for x in g),
-                "mean_worst_tied_error": round(float(np.mean([x["worst_tied_error"] for x in g])), 4)}
+                "mean_worst_tied_error": round(float(np.mean([x["worst_tied_error"] for x in g])), 4),
+                "max_subgrid_error": max(x["subgrid_error"] for x in g)}
                for (k, m), g in groups.items()]
     return {"note": rc["note"], "summary": summary, "trials": rows}
 

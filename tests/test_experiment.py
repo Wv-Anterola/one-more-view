@@ -159,3 +159,17 @@ def test_registration_perturbations(baseline_run):
     res, _, _ = baseline_run
     same, _, _ = run(CFG, perturb=shift(0, 0))
     assert same["cases"] == res["cases"]
+
+
+@pytest.mark.parametrize("d", [0.31, 0.5, 0.74, 1.4, 1.95, 2.54])
+def test_subgrid_recovers_a_v_vertex(d):
+    heights = {f"h{i}": 0.3 + 0.45 * i for i in range(6)}
+    scores = {c: 0.8 * abs(h - d) + 0.05 for c, h in heights.items()}
+    assert inference.subgrid(heights, scores) == pytest.approx(d, abs=1e-9)
+
+
+def test_subgrid_ignores_truth_and_stays_on_the_grid():
+    assert "truth" not in inspect.signature(inference.subgrid).parameters
+    heights = {"a": 0.3, "b": 0.75, "c": 1.2}
+    assert inference.subgrid(heights, {"a": 0.2, "b": 0.2, "c": 0.2}) == 0.75
+    assert 0.3 <= inference.subgrid(heights, {"a": 0.0, "b": 0.9, "c": 1.0}) <= 1.2

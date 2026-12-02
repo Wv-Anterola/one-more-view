@@ -93,6 +93,18 @@ picks the same view, elev 0° azim 0° at 6.74 mm², ahead of elev 0° azim 90°
 steep elev 75° azim 22.5° view is again last, at 0.91 mm². The outcome does not depend on this
 choice of selection rule.
 
+**Between candidates (added after the main result).** The candidates sit 0.45 mm apart, so
+choosing one cannot beat the grid: every error in the main result (0.15 to 0.20 mm) is grid
+error. The combined mismatch grows roughly linearly with height error, which is the setting for
+equiangular (V-shaped) interpolation, a standard sub-pixel step in stereo matching.
+`omv.inference.subgrid` fits s(h) = a|h − d| + c exactly through the three lowest combined
+mismatches and returns the vertex d; it reads the scores only, never the truth. On the three
+rings it gives 0.493, 1.400 and 1.961 mm (true 0.50, 1.40, 1.95): mean error 0.006 mm against
+0.183 mm for the grid answer. Across the 54 registration trials the mean error is 0.040 mm
+against 0.194 mm, and the worst case grows with the shift (0.07, 0.13 and 0.19 mm at 1, 2 and 3
+px). Three rings is a small test and the rule was chosen after seeing the main result, so this
+is a direction rather than a measured gain.
+
 ## What this supports, and what it does not
 
 It supports a narrow claim: with a known camera and a candidate library that varies only setting

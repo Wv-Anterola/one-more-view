@@ -16,6 +16,8 @@
       "h210": 0.49229,
       "h255": 0.56684
      },
+     "subgrid_error": 0.0069,
+     "subgrid_height": 0.4931,
      "tied": [
       "h030"
      ],
@@ -39,6 +41,8 @@
       "h210": 0.0,
       "h255": 0.0
      },
+     "subgrid_error": null,
+     "subgrid_height": null,
      "tied": [
       "h030",
       "h075",
@@ -66,6 +70,8 @@
       "h210": 0.49229,
       "h255": 0.56684
      },
+     "subgrid_error": 0.0069,
+     "subgrid_height": 0.4931,
      "tied": [
       "h030"
      ],
@@ -408,6 +414,8 @@
       "h210": 0.28021,
       "h255": 0.40447
      },
+     "subgrid_error": 0.0002,
+     "subgrid_height": 1.3998,
      "tied": [
       "h120"
      ],
@@ -431,6 +439,8 @@
       "h210": 0.0,
       "h255": 0.0
      },
+     "subgrid_error": null,
+     "subgrid_height": null,
      "tied": [
       "h030",
       "h075",
@@ -458,6 +468,8 @@
       "h210": 0.28021,
       "h255": 0.40447
      },
+     "subgrid_error": 0.0002,
+     "subgrid_height": 1.3998,
      "tied": [
       "h120"
      ],
@@ -800,6 +812,8 @@
       "h210": 0.07491,
       "h255": 0.24705
      },
+     "subgrid_error": 0.0108,
+     "subgrid_height": 1.9608,
      "tied": [
       "h210"
      ],
@@ -823,6 +837,8 @@
       "h210": 0.0,
       "h255": 0.0
      },
+     "subgrid_error": null,
+     "subgrid_height": null,
      "tied": [
       "h030",
       "h075",
@@ -850,6 +866,8 @@
       "h210": 0.07491,
       "h255": 0.24705
      },
+     "subgrid_error": 0.0108,
+     "subgrid_height": 1.9608,
      "tied": [
       "h210"
      ],
@@ -1223,6 +1241,7 @@
     "chose_side_view": 12,
     "kind": "shift",
     "magnitude": 1,
+    "max_subgrid_error": 0.0702,
     "mean_worst_tied_error": 0.1917,
     "methods_agree": 12,
     "px_mm": 0.04,
@@ -1235,6 +1254,7 @@
     "chose_side_view": 12,
     "kind": "shift",
     "magnitude": 2,
+    "max_subgrid_error": 0.1325,
     "mean_worst_tied_error": 0.2042,
     "methods_agree": 12,
     "px_mm": 0.04,
@@ -1247,6 +1267,7 @@
     "chose_side_view": 12,
     "kind": "shift",
     "magnitude": 3,
+    "max_subgrid_error": 0.1924,
     "mean_worst_tied_error": 0.2042,
     "methods_agree": 12,
     "px_mm": 0.04,
@@ -1259,6 +1280,7 @@
     "chose_side_view": 6,
     "kind": "rotation",
     "magnitude": 0.5,
+    "max_subgrid_error": 0.0095,
     "mean_worst_tied_error": 0.1833,
     "methods_agree": 6,
     "px_mm": 0.04,
@@ -1271,6 +1293,7 @@
     "chose_side_view": 6,
     "kind": "rotation",
     "magnitude": 1.0,
+    "max_subgrid_error": 0.008,
     "mean_worst_tied_error": 0.1833,
     "methods_agree": 6,
     "px_mm": 0.04,
@@ -1283,6 +1306,7 @@
     "chose_side_view": 6,
     "kind": "rotation",
     "magnitude": 2.0,
+    "max_subgrid_error": 0.0068,
     "mean_worst_tied_error": 0.1833,
     "methods_agree": 6,
     "px_mm": 0.04,
@@ -1309,6 +1333,7 @@
     "selected_tied": [
      "h030"
     ],
+    "subgrid_error": 0.0062,
     "worst_tied_error": 0.2
    },
    {
@@ -1328,6 +1353,7 @@
     "selected_tied": [
      "h120"
     ],
+    "subgrid_error": 0.001,
     "worst_tied_error": 0.2
    },
    {
@@ -1347,6 +1373,7 @@
     "selected_tied": [
      "h210"
     ],
+    "subgrid_error": 0.006,
     "worst_tied_error": 0.15
    },
    {
@@ -1366,6 +1393,7 @@
     "selected_tied": [
      "h030"
     ],
+    "subgrid_error": 0.0062,
     "worst_tied_error": 0.2
    },
    {
@@ -1385,6 +1413,7 @@
     "selected_tied": [
      "h120"
     ],
+    "subgrid_error": 0.001,
     "worst_tied_error": 0.2
    },
    {
@@ -1404,6 +1433,7 @@
     "selected_tied": [
      "h210"
     ],
+    "subgrid_error": 0.006,
     "worst_tied_error": 0.15
    },
    {
@@ -1423,6 +1453,7 @@
     "selected_tied": [
      "h030"
     ],
+    "subgrid_error": 0.0702,
     "worst_tied_error": 0.2
    },
    {
@@ -1442,6 +1473,7 @@
     "selected_tied": [
      "h120"
     ],
+    "subgrid_error": 0.0558,
     "worst_tied_error": 0.2
    },
    {
@@ -1461,6 +1493,7 @@
     "selected_tied": [
      "h210"
     ],
+    "subgrid_error": 0.0462,
     "worst_tied_error": 0.15
    },
    {
@@ -1480,6 +1513,7 @@
     "selected_tied": [
      "h075"
     ],
+    "subgrid_error": 0.0525,
     "worst_tied_error": 0.25
    },
    {
@@ -1499,6 +1533,7 @@
     "selected_tied": [
      "h165"
     ],
+    "subgrid_error": 0.06,
     "worst_tied_error": 0.25
    },
    {
@@ -1518,6 +1553,7 @@
     "selected_tied": [
      "h210"
     ],
+    "subgrid_error": 0.0631,
     "worst_tied_error": 0.15
    },
    {
@@ -1537,6 +1573,7 @@
     "selected_tied": [
      "h030"
     ],
+    "subgrid_error": 0.0068,
     "worst_tied_error": 0.2
    },
    {
@@ -1556,6 +1593,7 @@
     "selected_tied": [
      "h120"
     ],
+    "subgrid_error": 0.0018,
     "worst_tied_error": 0.2
    },
    {
@@ -1575,6 +1613,7 @@
     "selected_tied": [
      "h210"
     ],
+    "subgrid_error": 0.002,
     "worst_tied_error": 0.15
    },
    {
@@ -1594,6 +1633,7 @@
     "selected_tied": [
      "h030"
     ],
+    "subgrid_error": 0.0068,
     "worst_tied_error": 0.2
    },
    {
@@ -1613,6 +1653,7 @@
     "selected_tied": [
      "h120"
     ],
+    "subgrid_error": 0.0018,
     "worst_tied_error": 0.2
    },
    {
@@ -1632,6 +1673,7 @@
     "selected_tied": [
      "h210"
     ],
+    "subgrid_error": 0.002,
     "worst_tied_error": 0.15
    },
    {
@@ -1651,6 +1693,7 @@
     "selected_tied": [
      "h030"
     ],
+    "subgrid_error": 0.1325,
     "worst_tied_error": 0.2
    },
    {
@@ -1670,6 +1713,7 @@
     "selected_tied": [
      "h120"
     ],
+    "subgrid_error": 0.1048,
     "worst_tied_error": 0.2
    },
    {
@@ -1689,6 +1733,7 @@
     "selected_tied": [
      "h165"
     ],
+    "subgrid_error": 0.1035,
     "worst_tied_error": 0.3
    },
    {
@@ -1708,6 +1753,7 @@
     "selected_tied": [
      "h075"
     ],
+    "subgrid_error": 0.1048,
     "worst_tied_error": 0.25
    },
    {
@@ -1727,6 +1773,7 @@
     "selected_tied": [
      "h165"
     ],
+    "subgrid_error": 0.1152,
     "worst_tied_error": 0.25
    },
    {
@@ -1746,6 +1793,7 @@
     "selected_tied": [
      "h210"
     ],
+    "subgrid_error": 0.1098,
     "worst_tied_error": 0.15
    },
    {
@@ -1765,6 +1813,7 @@
     "selected_tied": [
      "h030"
     ],
+    "subgrid_error": 0.0083,
     "worst_tied_error": 0.2
    },
    {
@@ -1784,6 +1833,7 @@
     "selected_tied": [
      "h120"
     ],
+    "subgrid_error": 0.0015,
     "worst_tied_error": 0.2
    },
    {
@@ -1803,6 +1853,7 @@
     "selected_tied": [
      "h210"
     ],
+    "subgrid_error": 0.0091,
     "worst_tied_error": 0.15
    },
    {
@@ -1822,6 +1873,7 @@
     "selected_tied": [
      "h030"
     ],
+    "subgrid_error": 0.0083,
     "worst_tied_error": 0.2
    },
    {
@@ -1841,6 +1893,7 @@
     "selected_tied": [
      "h120"
     ],
+    "subgrid_error": 0.0015,
     "worst_tied_error": 0.2
    },
    {
@@ -1860,6 +1913,7 @@
     "selected_tied": [
      "h210"
     ],
+    "subgrid_error": 0.0091,
     "worst_tied_error": 0.15
    },
    {
@@ -1879,6 +1933,7 @@
     "selected_tied": [
      "h030"
     ],
+    "subgrid_error": 0.1924,
     "worst_tied_error": 0.2
    },
    {
@@ -1898,6 +1953,7 @@
     "selected_tied": [
      "h120"
     ],
+    "subgrid_error": 0.1492,
     "worst_tied_error": 0.2
    },
    {
@@ -1917,6 +1973,7 @@
     "selected_tied": [
      "h165"
     ],
+    "subgrid_error": 0.1565,
     "worst_tied_error": 0.3
    },
    {
@@ -1936,6 +1993,7 @@
     "selected_tied": [
      "h075"
     ],
+    "subgrid_error": 0.1513,
     "worst_tied_error": 0.25
    },
    {
@@ -1955,6 +2013,7 @@
     "selected_tied": [
      "h165"
     ],
+    "subgrid_error": 0.1651,
     "worst_tied_error": 0.25
    },
    {
@@ -1974,6 +2033,7 @@
     "selected_tied": [
      "h210"
     ],
+    "subgrid_error": 0.1543,
     "worst_tied_error": 0.15
    },
    {
@@ -1990,6 +2050,7 @@
     "selected_tied": [
      "h030"
     ],
+    "subgrid_error": 0.0071,
     "worst_tied_error": 0.2
    },
    {
@@ -2006,6 +2067,7 @@
     "selected_tied": [
      "h120"
     ],
+    "subgrid_error": 0.0003,
     "worst_tied_error": 0.2
    },
    {
@@ -2022,6 +2084,7 @@
     "selected_tied": [
      "h210"
     ],
+    "subgrid_error": 0.0094,
     "worst_tied_error": 0.15
    },
    {
@@ -2038,6 +2101,7 @@
     "selected_tied": [
      "h030"
     ],
+    "subgrid_error": 0.0071,
     "worst_tied_error": 0.2
    },
    {
@@ -2054,6 +2118,7 @@
     "selected_tied": [
      "h120"
     ],
+    "subgrid_error": 0.0003,
     "worst_tied_error": 0.2
    },
    {
@@ -2070,6 +2135,7 @@
     "selected_tied": [
      "h210"
     ],
+    "subgrid_error": 0.0095,
     "worst_tied_error": 0.15
    },
    {
@@ -2086,6 +2152,7 @@
     "selected_tied": [
      "h030"
     ],
+    "subgrid_error": 0.0065,
     "worst_tied_error": 0.2
    },
    {
@@ -2102,6 +2169,7 @@
     "selected_tied": [
      "h120"
     ],
+    "subgrid_error": 0.0,
     "worst_tied_error": 0.2
    },
    {
@@ -2118,6 +2186,7 @@
     "selected_tied": [
      "h210"
     ],
+    "subgrid_error": 0.008,
     "worst_tied_error": 0.15
    },
    {
@@ -2134,6 +2203,7 @@
     "selected_tied": [
      "h030"
     ],
+    "subgrid_error": 0.0065,
     "worst_tied_error": 0.2
    },
    {
@@ -2150,6 +2220,7 @@
     "selected_tied": [
      "h120"
     ],
+    "subgrid_error": 0.0,
     "worst_tied_error": 0.2
    },
    {
@@ -2166,6 +2237,7 @@
     "selected_tied": [
      "h210"
     ],
+    "subgrid_error": 0.008,
     "worst_tied_error": 0.15
    },
    {
@@ -2182,6 +2254,7 @@
     "selected_tied": [
      "h030"
     ],
+    "subgrid_error": 0.0068,
     "worst_tied_error": 0.2
    },
    {
@@ -2198,6 +2271,7 @@
     "selected_tied": [
      "h120"
     ],
+    "subgrid_error": 0.0002,
     "worst_tied_error": 0.2
    },
    {
@@ -2214,6 +2288,7 @@
     "selected_tied": [
      "h210"
     ],
+    "subgrid_error": 0.0007,
     "worst_tied_error": 0.15
    },
    {
@@ -2230,6 +2305,7 @@
     "selected_tied": [
      "h030"
     ],
+    "subgrid_error": 0.0068,
     "worst_tied_error": 0.2
    },
    {
@@ -2246,6 +2322,7 @@
     "selected_tied": [
      "h120"
     ],
+    "subgrid_error": 0.0002,
     "worst_tied_error": 0.2
    },
    {
@@ -2262,6 +2339,7 @@
     "selected_tied": [
      "h210"
     ],
+    "subgrid_error": 0.0007,
     "worst_tied_error": 0.15
    }
   ]
@@ -2301,6 +2379,7 @@
      "max_height_error": 0.2,
      "mean_height_error": 0.1833,
      "mean_remaining": 1.0,
+     "mean_subgrid_error": 0.0095,
      "mean_worst_tied_error": 0.1833,
      "resolved_to_one": 3
     },
@@ -2308,6 +2387,7 @@
      "max_height_error": null,
      "mean_height_error": null,
      "mean_remaining": 6.0,
+     "mean_subgrid_error": null,
      "mean_worst_tied_error": 1.6167,
      "resolved_to_one": 0
     },
@@ -2315,6 +2395,7 @@
      "max_height_error": 0.2,
      "mean_height_error": 0.1833,
      "mean_remaining": 1.0,
+     "mean_subgrid_error": 0.0095,
      "mean_worst_tied_error": 0.1833,
      "resolved_to_one": 3
     },
@@ -2370,6 +2451,7 @@
      "max_height_error": null,
      "mean_height_error": null,
      "mean_remaining": 1.333,
+     "mean_subgrid_error": null,
      "mean_worst_tied_error": 0.2,
      "resolved_to_one": 2
     },
@@ -2377,6 +2459,7 @@
      "max_height_error": null,
      "mean_height_error": null,
      "mean_remaining": 6.0,
+     "mean_subgrid_error": null,
      "mean_worst_tied_error": 1.6167,
      "resolved_to_one": 0
     },
@@ -2384,6 +2467,7 @@
      "max_height_error": null,
      "mean_height_error": null,
      "mean_remaining": 1.333,
+     "mean_subgrid_error": null,
      "mean_worst_tied_error": 0.2,
      "resolved_to_one": 2
     },
@@ -2416,6 +2500,7 @@
    "max_height_error": 0.2,
    "mean_height_error": 0.1833,
    "mean_remaining": 1.0,
+   "mean_subgrid_error": 0.006,
    "mean_worst_tied_error": 0.1833,
    "resolved_to_one": 3
   },
@@ -2423,6 +2508,7 @@
    "max_height_error": null,
    "mean_height_error": null,
    "mean_remaining": 6.0,
+   "mean_subgrid_error": null,
    "mean_worst_tied_error": 1.6167,
    "resolved_to_one": 0
   },
@@ -2430,6 +2516,7 @@
    "max_height_error": 0.2,
    "mean_height_error": 0.1833,
    "mean_remaining": 1.0,
+   "mean_subgrid_error": 0.006,
    "mean_worst_tied_error": 0.1833,
    "resolved_to_one": 3
   },
