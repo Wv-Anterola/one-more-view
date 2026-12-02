@@ -246,6 +246,7 @@ h3 { font-size: 15px; font-weight: 600; margin: 28px 0 0; }
 .foot { max-width: 1160px; margin: 24px auto 0; padding: 16px 24px 40px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); }
 
 @media (max-width: 860px) {
+  .dial text { display: none; }
   :root { --plate-size: min(100vw - 24px, 620px); }
   .bar { padding: 10px 12px; }
   .bar nav { gap: 14px; }
