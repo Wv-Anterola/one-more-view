@@ -9,7 +9,9 @@ beat the obvious instruction, "send a side photo"?
 
 The demo replays the selector scoring all 30 candidate angles, then reveals the withheld photo and
 drops the candidates one by one, worst match first. Drag the plate (or use the arrow keys on it) to
-move the camera to any angle; the withheld photo is only shown after the reveal.
+move the camera to any angle; the withheld photo is only shown after the reveal. The plate is
+drawn as a comparator screen: millimetre graduations on the crosshair at the image scale, and a
+protractor ring whose index reads the camera azimuth.
 
 ![The live demo: the selector scores each possible second photo while the best so far climbs to the level side view, then the withheld photo is revealed and the candidates drop out until 1.20 mm remains](figures/demo.gif)
 
