@@ -99,151 +99,255 @@
     "e00a000": {
      "best": "h030",
      "remaining": 1,
+     "tied": [
+      "h030"
+     ],
      "worst_tied_error": 0.2
     },
     "e00a225": {
      "best": "h030",
      "remaining": 1,
+     "tied": [
+      "h030"
+     ],
      "worst_tied_error": 0.2
     },
     "e00a450": {
      "best": "h030",
      "remaining": 1,
+     "tied": [
+      "h030"
+     ],
      "worst_tied_error": 0.2
     },
     "e00a675": {
      "best": "h030",
      "remaining": 1,
+     "tied": [
+      "h030"
+     ],
      "worst_tied_error": 0.2
     },
     "e00a900": {
      "best": "h030",
      "remaining": 1,
+     "tied": [
+      "h030"
+     ],
      "worst_tied_error": 0.2
     },
     "e15a000": {
      "best": "h030",
      "remaining": 1,
+     "tied": [
+      "h030"
+     ],
      "worst_tied_error": 0.2
     },
     "e15a225": {
      "best": "h030",
      "remaining": 1,
+     "tied": [
+      "h030"
+     ],
      "worst_tied_error": 0.2
     },
     "e15a450": {
      "best": "h030",
      "remaining": 1,
+     "tied": [
+      "h030"
+     ],
      "worst_tied_error": 0.2
     },
     "e15a675": {
      "best": "h030",
      "remaining": 1,
+     "tied": [
+      "h030"
+     ],
      "worst_tied_error": 0.2
     },
     "e15a900": {
      "best": "h030",
      "remaining": 1,
+     "tied": [
+      "h030"
+     ],
      "worst_tied_error": 0.2
     },
     "e30a000": {
      "best": "h030",
      "remaining": 1,
+     "tied": [
+      "h030"
+     ],
      "worst_tied_error": 0.2
     },
     "e30a225": {
      "best": "h030",
      "remaining": 1,
+     "tied": [
+      "h030"
+     ],
      "worst_tied_error": 0.2
     },
     "e30a450": {
      "best": "h030",
      "remaining": 1,
+     "tied": [
+      "h030"
+     ],
      "worst_tied_error": 0.2
     },
     "e30a675": {
      "best": "h030",
      "remaining": 1,
+     "tied": [
+      "h030"
+     ],
      "worst_tied_error": 0.2
     },
     "e30a900": {
      "best": "h030",
      "remaining": 1,
+     "tied": [
+      "h030"
+     ],
      "worst_tied_error": 0.2
     },
     "e45a000": {
      "best": "h030",
      "remaining": 2,
+     "tied": [
+      "h030",
+      "h075"
+     ],
      "worst_tied_error": 0.25
     },
     "e45a225": {
      "best": "h030",
      "remaining": 2,
+     "tied": [
+      "h030",
+      "h075"
+     ],
      "worst_tied_error": 0.25
     },
     "e45a450": {
      "best": "h030",
      "remaining": 2,
+     "tied": [
+      "h030",
+      "h075"
+     ],
      "worst_tied_error": 0.25
     },
     "e45a675": {
      "best": "h030",
      "remaining": 2,
+     "tied": [
+      "h030",
+      "h075"
+     ],
      "worst_tied_error": 0.25
     },
     "e45a900": {
      "best": "h030",
      "remaining": 1,
+     "tied": [
+      "h030"
+     ],
      "worst_tied_error": 0.2
     },
     "e60a000": {
      "best": "h030",
      "remaining": 2,
+     "tied": [
+      "h030",
+      "h075"
+     ],
      "worst_tied_error": 0.25
     },
     "e60a225": {
      "best": "h030",
      "remaining": 2,
+     "tied": [
+      "h030",
+      "h075"
+     ],
      "worst_tied_error": 0.25
     },
     "e60a450": {
      "best": "h030",
      "remaining": 2,
+     "tied": [
+      "h030",
+      "h075"
+     ],
      "worst_tied_error": 0.25
     },
     "e60a675": {
      "best": "h030",
      "remaining": 2,
+     "tied": [
+      "h030",
+      "h075"
+     ],
      "worst_tied_error": 0.25
     },
     "e60a900": {
      "best": "h030",
      "remaining": 2,
+     "tied": [
+      "h030",
+      "h075"
+     ],
      "worst_tied_error": 0.25
     },
     "e75a000": {
      "best": "h030",
      "remaining": 2,
+     "tied": [
+      "h030",
+      "h075"
+     ],
      "worst_tied_error": 0.25
     },
     "e75a225": {
      "best": "h030",
      "remaining": 2,
+     "tied": [
+      "h030",
+      "h075"
+     ],
      "worst_tied_error": 0.25
     },
     "e75a450": {
      "best": "h030",
      "remaining": 2,
+     "tied": [
+      "h030",
+      "h075"
+     ],
      "worst_tied_error": 0.25
     },
     "e75a675": {
      "best": "h030",
      "remaining": 2,
+     "tied": [
+      "h030",
+      "h075"
+     ],
      "worst_tied_error": 0.25
     },
     "e75a900": {
      "best": "h030",
      "remaining": 2,
+     "tied": [
+      "h030",
+      "h075"
+     ],
      "worst_tied_error": 0.25
     }
    },
@@ -387,151 +491,255 @@
     "e00a000": {
      "best": "h120",
      "remaining": 1,
+     "tied": [
+      "h120"
+     ],
      "worst_tied_error": 0.2
     },
     "e00a225": {
      "best": "h120",
      "remaining": 1,
+     "tied": [
+      "h120"
+     ],
      "worst_tied_error": 0.2
     },
     "e00a450": {
      "best": "h120",
      "remaining": 1,
+     "tied": [
+      "h120"
+     ],
      "worst_tied_error": 0.2
     },
     "e00a675": {
      "best": "h120",
      "remaining": 1,
+     "tied": [
+      "h120"
+     ],
      "worst_tied_error": 0.2
     },
     "e00a900": {
      "best": "h120",
      "remaining": 1,
+     "tied": [
+      "h120"
+     ],
      "worst_tied_error": 0.2
     },
     "e15a000": {
      "best": "h120",
      "remaining": 1,
+     "tied": [
+      "h120"
+     ],
      "worst_tied_error": 0.2
     },
     "e15a225": {
      "best": "h120",
      "remaining": 1,
+     "tied": [
+      "h120"
+     ],
      "worst_tied_error": 0.2
     },
     "e15a450": {
      "best": "h120",
      "remaining": 1,
+     "tied": [
+      "h120"
+     ],
      "worst_tied_error": 0.2
     },
     "e15a675": {
      "best": "h120",
      "remaining": 1,
+     "tied": [
+      "h120"
+     ],
      "worst_tied_error": 0.2
     },
     "e15a900": {
      "best": "h120",
      "remaining": 1,
+     "tied": [
+      "h120"
+     ],
      "worst_tied_error": 0.2
     },
     "e30a000": {
      "best": "h120",
      "remaining": 1,
+     "tied": [
+      "h120"
+     ],
      "worst_tied_error": 0.2
     },
     "e30a225": {
      "best": "h120",
      "remaining": 1,
+     "tied": [
+      "h120"
+     ],
      "worst_tied_error": 0.2
     },
     "e30a450": {
      "best": "h120",
      "remaining": 1,
+     "tied": [
+      "h120"
+     ],
      "worst_tied_error": 0.2
     },
     "e30a675": {
      "best": "h120",
      "remaining": 1,
+     "tied": [
+      "h120"
+     ],
      "worst_tied_error": 0.2
     },
     "e30a900": {
      "best": "h120",
      "remaining": 1,
+     "tied": [
+      "h120"
+     ],
      "worst_tied_error": 0.2
     },
     "e45a000": {
      "best": "h120",
      "remaining": 1,
+     "tied": [
+      "h120"
+     ],
      "worst_tied_error": 0.2
     },
     "e45a225": {
      "best": "h120",
      "remaining": 2,
+     "tied": [
+      "h120",
+      "h165"
+     ],
      "worst_tied_error": 0.25
     },
     "e45a450": {
      "best": "h120",
      "remaining": 2,
+     "tied": [
+      "h120",
+      "h165"
+     ],
      "worst_tied_error": 0.25
     },
     "e45a675": {
      "best": "h120",
      "remaining": 2,
+     "tied": [
+      "h120",
+      "h165"
+     ],
      "worst_tied_error": 0.25
     },
     "e45a900": {
      "best": "h120",
      "remaining": 2,
+     "tied": [
+      "h120",
+      "h165"
+     ],
      "worst_tied_error": 0.25
     },
     "e60a000": {
      "best": "h120",
      "remaining": 2,
+     "tied": [
+      "h120",
+      "h165"
+     ],
      "worst_tied_error": 0.25
     },
     "e60a225": {
      "best": "h120",
      "remaining": 2,
+     "tied": [
+      "h120",
+      "h165"
+     ],
      "worst_tied_error": 0.25
     },
     "e60a450": {
      "best": "h120",
      "remaining": 2,
+     "tied": [
+      "h120",
+      "h165"
+     ],
      "worst_tied_error": 0.25
     },
     "e60a675": {
      "best": "h120",
      "remaining": 2,
+     "tied": [
+      "h120",
+      "h165"
+     ],
      "worst_tied_error": 0.25
     },
     "e60a900": {
      "best": "h120",
      "remaining": 2,
+     "tied": [
+      "h120",
+      "h165"
+     ],
      "worst_tied_error": 0.25
     },
     "e75a000": {
      "best": "h120",
      "remaining": 2,
+     "tied": [
+      "h120",
+      "h165"
+     ],
      "worst_tied_error": 0.25
     },
     "e75a225": {
      "best": "h120",
      "remaining": 2,
+     "tied": [
+      "h120",
+      "h165"
+     ],
      "worst_tied_error": 0.25
     },
     "e75a450": {
      "best": "h120",
      "remaining": 2,
+     "tied": [
+      "h120",
+      "h165"
+     ],
      "worst_tied_error": 0.25
     },
     "e75a675": {
      "best": "h120",
      "remaining": 2,
+     "tied": [
+      "h120",
+      "h165"
+     ],
      "worst_tied_error": 0.25
     },
     "e75a900": {
      "best": "h120",
      "remaining": 2,
+     "tied": [
+      "h120",
+      "h165"
+     ],
      "worst_tied_error": 0.25
     }
    },
@@ -675,151 +883,244 @@
     "e00a000": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e00a225": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e00a450": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e00a675": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e00a900": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e15a000": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e15a225": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e15a450": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e15a675": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e15a900": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e30a000": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e30a225": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e30a450": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e30a675": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e30a900": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e45a000": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e45a225": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e45a450": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e45a675": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e45a900": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e60a000": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e60a225": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e60a450": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e60a675": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e60a900": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e75a000": {
      "best": "h210",
      "remaining": 2,
+     "tied": [
+      "h165",
+      "h210"
+     ],
      "worst_tied_error": 0.3
     },
     "e75a225": {
      "best": "h210",
      "remaining": 2,
+     "tied": [
+      "h165",
+      "h210"
+     ],
      "worst_tied_error": 0.3
     },
     "e75a450": {
      "best": "h210",
      "remaining": 2,
+     "tied": [
+      "h165",
+      "h210"
+     ],
      "worst_tied_error": 0.3
     },
     "e75a675": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     },
     "e75a900": {
      "best": "h210",
      "remaining": 1,
+     "tied": [
+      "h210"
+     ],
      "worst_tied_error": 0.15
     }
    },

@@ -132,7 +132,8 @@ function draw() {
   const sel = c.selection.chosen;
   const vId = S.inspect || (S.phase === "start" ? D.overhead_view : sel);
   const observed = vId === D.overhead_view || S.phase === "revealed";
-  const best = S.phase === "revealed" ? c.methods.selected.best : null;
+  const post = S.inspect && S.phase === "revealed" ? c.posthoc_second_view[S.inspect] : null;
+  const lit = S.phase !== "revealed" ? null : post ? post.tied : [c.methods.selected.best];
 
   document.querySelectorAll("#case-pick button").forEach((b) => {
     const on = b.dataset.case === S.case;
@@ -165,7 +166,7 @@ function draw() {
   lines.classList.toggle("hidden", !S.lines);
   lines.innerHTML = D.candidates.map((cd, i) => {
     const d = pathD(D.outlines[vId][cd.id]);
-    const cls = !best ? "" : cd.id === best ? " win" : " dim";
+    const cls = !lit ? "" : lit.includes(cd.id) ? " win" : " dim";
     return `<path class="halo${cls}" d="${d}" stroke-dasharray="${DASH[i]}"/><path class="${cls.trim()}" d="${d}" stroke="${TONE[i]}" stroke-dasharray="${DASH[i]}"/>`;
   }).join("");
 
@@ -178,7 +179,11 @@ function draw() {
     ? (S.lines ? "All six candidate outlines coincide" : "")
     : S.phase === "revealed" && !S.inspect
       ? `Bright outline: closest candidate, ${fmt(c.methods.selected.best_height)} mm`
-      : `${S.inspect ? "Inspecting. " : ""}Blue: candidates disagree here, ${fmt(score, 1)} mm² mean per pair`;
+      : post
+        ? (post.remaining === 1
+          ? `This photo would also settle it: ${fmt(cand(post.best).setting_height)} mm (bright outline)`
+          : `This photo would leave ${post.tied.map((id) => fmt(cand(id).setting_height)).join(" and ")} mm tied (bright)`)
+        : `${S.inspect ? "Inspecting. " : ""}Blue: candidates disagree here, ${fmt(score, 1)} mm² mean per pair`;
   $("plate-caption").textContent = `${$("plate-kind").textContent}, ${viewWords(vId)}.`;
 
   const go = $("go");
@@ -203,14 +208,14 @@ function draw() {
     const row = (label, m, cls = "") => {
       const o = c.methods[m];
       const n = o.remaining;
-      const span = n > 1 ? `${n}, ${fmt(cand(o.tied[0]).setting_height)} to ${fmt(cand(o.tied[n - 1]).setting_height)} mm` : "1";
+      const left = n === D.candidates.length ? `all ${n}` : `${n}`;
       const ans = n > 1 ? "undecided" : `${fmt(o.best_height)} mm`;
-      const err = n > 1 ? `up to ${fmt(o.worst_tied_error)} mm` : `${fmt(o.height_error)} mm`;
-      const views = o.views.filter((v) => v !== D.overhead_view).map(viewCode).join("") || "none";
-      return `<tr class="${cls}"><td>${label}</td><td class="n">${views}</td><td class="n">${span}</td><td class="n">${ans}</td><td class="n">${err}</td></tr>`;
+      const err = n > 1 ? `up to ${fmt(o.worst_tied_error)}` : fmt(o.height_error);
+      const views = o.views.filter((v) => v !== D.overhead_view).map(viewCode).join("");
+      return `<tr class="${cls}"><td>${label}${views ? `<span class="v num">${views}</span>` : ""}</td><td class="n">${left}</td><td class="n">${ans}</td><td class="n">${err}</td></tr>`;
     };
     rs.innerHTML = `<p><span class="k">True clearance, held out until now</span><span class="truth">${fmt(c.true_height)} mm</span></p>
-      <table class="cmp"><thead><tr><th>Photos</th><th>Second view</th><th>Remaining</th><th>Answer</th><th>Error</th></tr></thead><tbody>
+      <table class="cmp"><thead><tr><th>Photos</th><th>Candidates left</th><th>Answer</th><th>Error, mm</th></tr></thead><tbody>
       ${row("Top only", "overhead_only")}${row("Top + side photo", "fixed_side")}${row("Top + chosen view", "selected", "sel")}</tbody></table>
       <p class="fine">${sel === D.baseline_view ? "The selector picked the side photo itself, so the last two rows used the same photo and agree." : ""} The faded outlines are the candidates that lost. Select any angle in the grid below to see how that photo would have decided.</p>`;
   }

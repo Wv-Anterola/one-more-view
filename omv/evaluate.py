@@ -74,7 +74,7 @@ def run(cfg, k=1, ref_dir=None, heldout_path=None):
             out = combine({overhead: obs0, v: ev.reveal_after_commit(case, v)}, preds, windows,
                           plausible, cfg["combine_tolerance"])
             hs = [heights[c] for c in out["tied"]]
-            sweep[v] = {"best": out["best"], "remaining": len(out["tied"]),
+            sweep[v] = {"best": out["best"], "remaining": len(out["tied"]), "tied": out["tied"],
                         "worst_tied_error": round(max(abs(h - truth) for h in hs), 4)}
         for out in methods.values():
             hs = [heights[c] for c in out["tied"]]
